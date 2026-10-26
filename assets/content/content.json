@@ -1,0 +1,673 @@
+{
+  "version": 2,
+  "meta": {
+    "title": "Dachigam National Park",
+    "subtitle": "Department of Wildlife Protection, Jammu & Kashmir",
+    "tagline": "Home of the Hangul, the Kashmir stag",
+    "sampleNotice": "Sample content for demonstration. To be replaced or approved by the Department before installation."
+  },
+  "settings": {
+    "idleSeconds": 60,
+    "slideSeconds": 7
+  },
+  "park": {
+    "about": [
+      "Dachigam National Park lies about 22 km from Srinagar on the slopes of the Zabarwan range. Its forests, grasslands and alpine meadows are the last stronghold of the Hangul, the Kashmir stag.",
+      "The park is commonly divided into Lower Dachigam, the forested western part near Harwan where Hangul spend the winter, and Upper Dachigam, the high meadows and ridges to the east that rise to Marsar Lake.",
+      "The area was protected as a royal game reserve from the early twentieth century and was declared a national park in 1981. The Dagwan river runs through its length."
+    ],
+    "facts": [
+      {
+        "label": "Area",
+        "value": "about 141 km²"
+      },
+      {
+        "label": "Altitude",
+        "value": "about 1,600 to 4,300 m"
+      },
+      {
+        "label": "National park since",
+        "value": "1981"
+      },
+      {
+        "label": "From Srinagar",
+        "value": "about 22 km"
+      }
+    ],
+    "didYouKnow": [
+      "The name Dachigam is often read as \"ten villages\", after the villages moved out when the area was protected.",
+      "The Hangul is the state animal of Jammu and Kashmir.",
+      "Asiatic black bears in Dachigam feed heavily on mulberries, walnuts and acorns before winter.",
+      "Marsar Lake in Upper Dachigam is the source of the Dagwan river.",
+      "Hangul stags shed their antlers every spring and grow a new set by autumn."
+    ]
+  },
+  "species": [
+    {
+      "id": "hangul",
+      "name": "Hangul (Kashmir stag)",
+      "sci": "Cervus hanglu hanglu",
+      "group": "Mammal",
+      "status": "Schedule I, Wild Life (Protection) Act",
+      "where": "Lower Dachigam in winter; higher slopes in summer",
+      "about": "The Hangul is a red deer found only in Kashmir, and Dachigam holds most of the surviving population. Stags carry wide antlers with up to eleven or more points. In autumn their bugling calls echo across the valley during the rut.",
+      "facts": [
+        "State animal of Jammu and Kashmir",
+        "Population of only a few hundred animals",
+        "Rut (mating season) from September to October"
+      ],
+      "image": "media/art/autumn-11.jpg"
+    },
+    {
+      "id": "black-bear",
+      "name": "Asiatic black bear",
+      "sci": "Ursus thibetanus",
+      "group": "Mammal",
+      "status": "Vulnerable (IUCN)",
+      "where": "Forests of Lower Dachigam",
+      "about": "Recognised by the pale V-shaped mark on its chest, the black bear is one of the most commonly seen large animals in Dachigam. It eats fruit, nuts, insects and sometimes crops at the park's edges. Keep a safe distance and never approach a bear.",
+      "facts": [
+        "Mostly active at dawn and dusk",
+        "Sleeps through the coldest months",
+        "Strong climber"
+      ],
+      "image": "media/art/forest-21.jpg"
+    },
+    {
+      "id": "brown-bear",
+      "name": "Himalayan brown bear",
+      "sci": "Ursus arctos isabellinus",
+      "group": "Mammal",
+      "status": "Rare in Kashmir",
+      "where": "Alpine meadows of Upper Dachigam",
+      "about": "A large, sandy-brown bear of the high meadows above the tree line. It digs for roots and marmots and is rarely seen by visitors.",
+      "facts": [
+        "Lives above the tree line",
+        "Much rarer than the black bear"
+      ],
+      "image": "media/art/meadow-31.jpg"
+    },
+    {
+      "id": "leopard",
+      "name": "Common leopard",
+      "sci": "Panthera pardus",
+      "group": "Mammal",
+      "status": "Vulnerable (IUCN)",
+      "where": "Throughout the park",
+      "about": "The leopard is the main large predator in Dachigam and hunts deer, wild goats and smaller animals. It is secretive and mostly active at night.",
+      "facts": [
+        "Main predator of Hangul fawns",
+        "Seldom seen in daylight"
+      ],
+      "image": "media/art/dusk-41.jpg"
+    },
+    {
+      "id": "musk-deer",
+      "name": "Kashmir musk deer",
+      "sci": "Moschus cupreus",
+      "group": "Mammal",
+      "status": "Endangered (IUCN)",
+      "where": "Steep upper forests and scrub",
+      "about": "A small, shy deer without antlers. Males have long tusk-like canine teeth. It has been heavily poached for the musk gland of the male.",
+      "facts": [
+        "Has no antlers",
+        "Males carry long upper canines"
+      ],
+      "image": "media/art/snow-51.jpg"
+    },
+    {
+      "id": "serow",
+      "name": "Himalayan serow",
+      "sci": "Capricornis thar",
+      "group": "Mammal",
+      "status": "Vulnerable (IUCN)",
+      "where": "Rocky, forested cliffs",
+      "about": "A goat-antelope with a dark coat and short curved horns, at home on steep rocky slopes.",
+      "facts": [
+        "Excellent climber",
+        "Usually seen alone"
+      ],
+      "image": "media/art/forest-61.jpg"
+    },
+    {
+      "id": "marten",
+      "name": "Yellow-throated marten",
+      "sci": "Martes flavigula",
+      "group": "Mammal",
+      "status": "Least Concern (IUCN)",
+      "where": "Forests",
+      "about": "A colourful, agile member of the weasel family, often seen moving through trees in pairs during the day.",
+      "facts": [
+        "Active by day",
+        "Often hunts in pairs"
+      ],
+      "image": "media/art/forest-71.jpg"
+    },
+    {
+      "id": "marmot",
+      "name": "Long-tailed marmot",
+      "sci": "Marmota caudata",
+      "group": "Mammal",
+      "status": "Least Concern (IUCN)",
+      "where": "High meadows of Upper Dachigam",
+      "about": "A large burrowing rodent of the alpine meadows that whistles loudly to warn of danger.",
+      "facts": [
+        "Lives in family colonies",
+        "Hibernates in winter"
+      ],
+      "image": "media/art/meadow-81.jpg"
+    },
+    {
+      "id": "monal",
+      "name": "Himalayan monal",
+      "sci": "Lophophorus impejanus",
+      "group": "Bird",
+      "status": "Least Concern (IUCN)",
+      "where": "Upper forests and meadows",
+      "about": "The male monal is one of the most brilliantly coloured pheasants, with metallic green, purple and copper feathers.",
+      "facts": [
+        "Digs for roots and tubers",
+        "Females are mottled brown"
+      ],
+      "image": "media/art/snow-91.jpg"
+    },
+    {
+      "id": "koklass",
+      "name": "Koklass pheasant",
+      "sci": "Pucrasia macrolopha",
+      "group": "Bird",
+      "status": "Least Concern (IUCN)",
+      "where": "Dense forest undergrowth",
+      "about": "A shy pheasant more often heard than seen. Males call loudly at dawn.",
+      "facts": [
+        "Calls at first light",
+        "Males have long ear tufts"
+      ],
+      "image": "media/art/forest-101.jpg"
+    },
+    {
+      "id": "kashmir-flycatcher",
+      "name": "Kashmir flycatcher",
+      "sci": "Ficedula subrubra",
+      "group": "Bird",
+      "status": "Vulnerable (IUCN)",
+      "where": "Broadleaf forest of Lower Dachigam (summer)",
+      "about": "A small flycatcher that breeds mainly in Kashmir's forests and winters in Sri Lanka.",
+      "facts": [
+        "Summer visitor",
+        "Male has an orange-red throat"
+      ],
+      "image": "media/art/dawn-111.jpg"
+    },
+    {
+      "id": "lammergeier",
+      "name": "Bearded vulture (Lammergeier)",
+      "sci": "Gypaetus barbatus",
+      "group": "Bird",
+      "status": "Near Threatened (IUCN)",
+      "where": "Soaring over high ridges",
+      "about": "A huge vulture that drops bones from height to break them and eat the marrow.",
+      "facts": [
+        "Wingspan up to about 2.8 m",
+        "Feeds mainly on bone marrow"
+      ],
+      "image": "media/art/snow-121.jpg"
+    },
+    {
+      "id": "golden-oriole",
+      "name": "Golden oriole",
+      "sci": "Oriolus kundoo",
+      "group": "Bird",
+      "status": "Least Concern (IUCN)",
+      "where": "Orchards and forest edges (summer)",
+      "about": "The bright yellow male, with its fluting call, is a familiar summer sight in Kashmir.",
+      "facts": [
+        "Summer visitor",
+        "Fluting, whistled song"
+      ],
+      "image": "media/art/dawn-131.jpg"
+    },
+    {
+      "id": "pintail",
+      "name": "Northern pintail",
+      "sci": "Anas acuta",
+      "group": "Bird",
+      "status": "Least Concern (IUCN)",
+      "where": "Wetlands such as Hokersar (winter)",
+      "about": "An elegant migratory duck with a long pointed tail, arriving in Kashmir's wetlands in large flocks each winter.",
+      "facts": [
+        "Winter migrant",
+        "Common at Hokersar wetland"
+      ],
+      "image": "media/art/wetland-141.jpg"
+    },
+    {
+      "id": "mallard",
+      "name": "Mallard",
+      "sci": "Anas platyrhynchos",
+      "group": "Bird",
+      "status": "Least Concern (IUCN)",
+      "where": "Wetlands (winter)",
+      "about": "The male mallard has a glossy green head. Large numbers winter in the valley's wetlands.",
+      "facts": [
+        "Winter migrant",
+        "Ancestor of most farm ducks"
+      ],
+      "image": "media/art/wetland-151.jpg"
+    },
+    {
+      "id": "greylag",
+      "name": "Greylag goose",
+      "sci": "Anser anser",
+      "group": "Bird",
+      "status": "Least Concern (IUCN)",
+      "where": "Wetlands (winter)",
+      "about": "A large grey goose that flies in from Central Asia and grazes in the marshes through winter.",
+      "facts": [
+        "Winter migrant",
+        "Flies in V-shaped flocks"
+      ],
+      "image": "media/art/wetland-161.jpg"
+    }
+  ],
+  "flora": [
+    {
+      "id": "chinar",
+      "name": "Chinar",
+      "sci": "Platanus orientalis",
+      "type": "Tree",
+      "about": "The great plane tree of Kashmir, famous for its leaves that turn red and gold in autumn. Chinars line the approach to Harwan and Dachigam.",
+      "uses": "State tree of Jammu and Kashmir; shade and landscape tree",
+      "image": "media/art/autumn-201.jpg"
+    },
+    {
+      "id": "blue-pine",
+      "name": "Blue pine (Kail)",
+      "sci": "Pinus wallichiana",
+      "type": "Tree",
+      "about": "A tall pine with soft, drooping blue-green needles that forms large stands on the middle slopes.",
+      "uses": "Timber; important cover for wildlife",
+      "image": "media/art/forest-211.jpg"
+    },
+    {
+      "id": "silver-fir",
+      "name": "Silver fir (Budul)",
+      "sci": "Abies pindrow",
+      "type": "Tree",
+      "about": "A dark, narrow conifer of the upper forests, often mixed with spruce and birch near the tree line.",
+      "uses": "Shelter for musk deer and pheasants",
+      "image": "media/art/snow-221.jpg"
+    },
+    {
+      "id": "birch",
+      "name": "Himalayan birch (Bhojpatra)",
+      "sci": "Betula utilis",
+      "type": "Tree",
+      "about": "The white-barked birch grows at the tree line. Its papery bark was once used for writing manuscripts.",
+      "uses": "Bark historically used as writing material",
+      "image": "media/art/snow-231.jpg"
+    },
+    {
+      "id": "walnut",
+      "name": "Walnut",
+      "sci": "Juglans regia",
+      "type": "Tree",
+      "about": "Wild and planted walnut trees grow in the lower valleys. Bears and birds feed on the nuts in autumn.",
+      "uses": "Food for black bears; nuts and wood",
+      "image": "media/art/autumn-241.jpg"
+    },
+    {
+      "id": "parrotiopsis",
+      "name": "Pohu (Parrotiopsis)",
+      "sci": "Parrotiopsis jacquemontiana",
+      "type": "Shrub",
+      "about": "A hardy shrub that forms dense thickets on the lower slopes. Its tough, flexible stems were traditionally used for baskets.",
+      "uses": "Browse and cover for Hangul; basket-making",
+      "image": "media/art/meadow-251.jpg"
+    }
+  ],
+  "attractions": [
+    {
+      "id": "main-gate",
+      "name": "Main Gate, Harwan",
+      "pin": "gate",
+      "about": "The entry point to the park near Harwan, on the outskirts of Srinagar. Permits are checked here.",
+      "timing": "To be provided by the Department",
+      "reach": "About 22 km from Srinagar city by road, past Shalimar Bagh",
+      "image": "media/art/heritage.jpg"
+    },
+    {
+      "id": "lower-dachigam",
+      "name": "Lower Dachigam forest",
+      "pin": "lower",
+      "about": "Broadleaf and mixed forest along the Dagwan river, where Hangul spend the winter and black bears are often seen.",
+      "timing": "To be provided by the Department",
+      "reach": "From the Main Gate, with permit and guide as advised",
+      "image": "media/art/forest-311.jpg"
+    },
+    {
+      "id": "laribal",
+      "name": "Laribal",
+      "pin": "laribal",
+      "about": "An area along the Dagwan river inside Lower Dachigam, known for its trout farm and riverside forest.",
+      "timing": "To be provided by the Department",
+      "reach": "Inside the park, by the river road",
+      "image": "media/art/river-321.jpg"
+    },
+    {
+      "id": "upper-dachigam",
+      "name": "Upper Dachigam meadows",
+      "pin": "upper",
+      "about": "High grasslands and ridges where Hangul move in summer and brown bears and marmots live.",
+      "timing": "Summer months only; special permission required",
+      "reach": "Multi-day trek with permission",
+      "image": "media/art/meadow-331.jpg"
+    },
+    {
+      "id": "marsar",
+      "name": "Marsar Lake",
+      "pin": "marsar",
+      "about": "A high-altitude lake at the head of the Dagwan valley and the source of the river.",
+      "timing": "Summer months only; special permission required",
+      "reach": "Long high-altitude trek",
+      "image": "media/art/snow-341.jpg"
+    }
+  ],
+  "maps": {
+    "note": "Dachigam boundary, zones, Dagwan river, Dal and Marsar lakes and wetland locations are approximate. Replace with the Department's survey data before installation.",
+    "tiles": {
+      "url": "local:offline_tiles/{z}/{x}/{y}.png",
+      "maxZoom": 16
+    },
+    "views": {
+      "park": {
+        "title": "Dachigam National Park",
+        "bounds": [
+          [
+            34.085,
+            74.86
+          ],
+          [
+            34.195,
+            75.16
+          ]
+        ]
+      },
+      "wetlands": {
+        "title": "Wetlands of the Kashmir Valley",
+        "bounds": [
+          [
+            34.0,
+            74.45
+          ],
+          [
+            34.43,
+            75.16
+          ]
+        ]
+      }
+    },
+    "layers": [
+      {
+        "id": "park",
+        "name": "Park boundary and zones",
+        "file": "maps/dachigam.geojson",
+        "on": true
+      },
+      {
+        "id": "water",
+        "name": "Rivers and lakes",
+        "file": "maps/water.geojson",
+        "on": true
+      }
+    ],
+    "pins": [
+      {
+        "id": "gate",
+        "name": "Main Gate, Harwan",
+        "kind": "Entry",
+        "group": "Park",
+        "lat": 34.149,
+        "lng": 74.9,
+        "about": "Park entry and permit check."
+      },
+      {
+        "id": "laribal",
+        "name": "Laribal",
+        "kind": "Place",
+        "group": "Park",
+        "lat": 34.146,
+        "lng": 74.955,
+        "about": "Riverside area with the trout farm."
+      },
+      {
+        "id": "lower",
+        "name": "Lower Dachigam forest",
+        "kind": "Zone",
+        "group": "Park",
+        "lat": 34.16,
+        "lng": 74.968,
+        "about": "Hangul winter range; black bears often seen."
+      },
+      {
+        "id": "upper",
+        "name": "Upper Dachigam meadows",
+        "kind": "Zone",
+        "group": "Park",
+        "lat": 34.152,
+        "lng": 75.06,
+        "about": "Summer range of Hangul; alpine meadows."
+      },
+      {
+        "id": "marsar",
+        "name": "Marsar Lake",
+        "kind": "Lake",
+        "group": "Park",
+        "lat": 34.121,
+        "lng": 75.112,
+        "about": "High-altitude lake, source of the Dagwan river."
+      },
+      {
+        "id": "wular",
+        "name": "Wular Lake",
+        "kind": "Ramsar site",
+        "group": "Wetland",
+        "lat": 34.369,
+        "lng": 74.569,
+        "about": "One of the largest freshwater lakes in India. Ramsar site since 1990."
+      },
+      {
+        "id": "haigam",
+        "name": "Haigam Wetland",
+        "kind": "Ramsar site",
+        "group": "Wetland",
+        "lat": 34.262,
+        "lng": 74.523,
+        "about": "Wetland reserve in Baramulla district, an important winter bird site. Ramsar site since 2022. Location approximate."
+      },
+      {
+        "id": "mirgund",
+        "name": "Mirgund Wetland",
+        "kind": "Wetland reserve",
+        "group": "Wetland",
+        "lat": 34.123,
+        "lng": 74.65,
+        "about": "Wetland reserve used by wintering waterbirds. Location approximate."
+      },
+      {
+        "id": "shallabugh",
+        "name": "Shallabugh Wetland",
+        "kind": "Ramsar site",
+        "group": "Wetland",
+        "lat": 34.177,
+        "lng": 74.708,
+        "about": "Large marsh in Ganderbal district. Ramsar site since 2022. Location approximate."
+      },
+      {
+        "id": "hokersar",
+        "name": "Hokersar Wetland",
+        "kind": "Ramsar site",
+        "group": "Wetland",
+        "lat": 34.1,
+        "lng": 74.717,
+        "about": "The 'Queen of Wetlands' near Srinagar, hosting large flocks of migratory ducks and geese in winter. Ramsar site since 2005. Location approximate."
+      },
+      {
+        "id": "srinagar",
+        "name": "Srinagar",
+        "kind": "City",
+        "group": "Town",
+        "lat": 34.0736,
+        "lng": 74.8096,
+        "about": "Summer capital of Jammu and Kashmir, about 22 km from Dachigam."
+      }
+    ]
+  },
+  "photos": [
+    {
+      "id": "p1",
+      "title": "Dawn over the Zabarwan range",
+      "src": "media/art/dawn-401.jpg"
+    },
+    {
+      "id": "p2",
+      "title": "Chinar leaves in autumn",
+      "src": "media/art/autumn-402.jpg"
+    },
+    {
+      "id": "p3",
+      "title": "The Dagwan river",
+      "src": "media/art/river-403.jpg"
+    },
+    {
+      "id": "p4",
+      "title": "Meadows of Upper Dachigam",
+      "src": "media/dachigam/flora.jpg"
+    },
+    {
+      "id": "p5",
+      "title": "Snow on Lower Dachigam",
+      "src": "media/dachigam/snowy-mountains.jpg"
+    },
+    {
+      "id": "p6",
+      "title": "Hokersar wetland in winter",
+      "src": "media/art/wetland-406.jpg"
+    },
+    {
+      "id": "p7",
+      "title": "Blue pine forest",
+      "src": "media/art/forest-407.jpg"
+    },
+    {
+      "id": "p8",
+      "title": "Evening over Marsar",
+      "src": "media/art/dusk-408.jpg"
+    }
+  ],
+  "videos": [
+    {
+      "id": "v1",
+      "title": "Sample documentary (placeholder)",
+      "kind": "Documentary",
+      "src": "media/sample-documentary.mp4",
+      "poster": "media/art/dusk-500.jpg"
+    }
+  ],
+  "documents": [
+    {
+      "id": "d1",
+      "title": "Visitor guide (sample)",
+      "src": "media/visitor-guide.pdf"
+    }
+  ],
+  "guidelines": [
+    "Enter only with a valid permit and follow the instructions of park staff and guides.",
+    "Stay on marked roads and trails.",
+    "Keep a safe distance from all animals. Never approach or follow a bear.",
+    "Do not feed wildlife.",
+    "Keep noise to a minimum. No music or loudspeakers.",
+    "Carry back all litter. The park is a plastic-free zone.",
+    "Do not light fires or smoke inside the park.",
+    "Children must stay with an adult at all times."
+  ],
+  "rules": [
+    "Hunting, trapping or harming any wild animal is an offence under the Wild Life (Protection) Act, 1972.",
+    "Picking, cutting or removing plants, wood or any natural object is prohibited.",
+    "Firearms, weapons and traps are not allowed inside the park.",
+    "Pets are not allowed.",
+    "Vehicles may go only where permitted.",
+    "Drones may not be flown without written permission from the Department.",
+    "Violations may lead to fines, imprisonment and cancellation of the permit."
+  ],
+  "faqs": [
+    {
+      "q": "Do I need a permit to visit Dachigam?",
+      "a": "Yes. Entry is by permit from the Department of Wildlife Protection. Permit process and fees: to be provided by the Department."
+    },
+    {
+      "q": "What are the visiting hours?",
+      "a": "To be provided by the Department."
+    },
+    {
+      "q": "When is the best time to see the Hangul?",
+      "a": "In winter and early spring, Hangul come down to Lower Dachigam. In autumn the stags call during the rut."
+    },
+    {
+      "q": "Is it safe to walk in the park?",
+      "a": "Yes, on permitted routes and with a guide where required. Black bears live here, so stay alert and keep your distance."
+    },
+    {
+      "q": "Can I bring food?",
+      "a": "You may carry your own food, but do not feed animals and carry back all packaging."
+    },
+    {
+      "q": "Can I visit the wetlands?",
+      "a": "Wetland reserves such as Hokersar are also managed by the Department. Ask staff about access and seasons."
+    }
+  ],
+  "contacts": [
+    {
+      "id": "c1",
+      "name": "National emergency",
+      "number": "112",
+      "note": "Police, fire and medical emergencies"
+    },
+    {
+      "id": "c2",
+      "name": "Ambulance",
+      "number": "108",
+      "note": "Medical emergency"
+    },
+    {
+      "id": "c3",
+      "name": "Fire service",
+      "number": "101",
+      "note": ""
+    },
+    {
+      "id": "c4",
+      "name": "Police",
+      "number": "100",
+      "note": ""
+    },
+    {
+      "id": "c5",
+      "name": "Wildlife control room",
+      "number": "To be provided",
+      "note": "Department of Wildlife Protection"
+    },
+    {
+      "id": "c6",
+      "name": "Dachigam range office",
+      "number": "To be provided",
+      "note": "Animal sightings, lost visitors, injured animals"
+    },
+    {
+      "id": "c7",
+      "name": "Nearest hospital",
+      "number": "To be provided",
+      "note": "To be confirmed by the Department"
+    }
+  ]
+}
