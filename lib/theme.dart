@@ -9,7 +9,7 @@ class K {
   static const text = Color(0xFFF1EBDD); // birch bark
   static const muted = Color(0xFFA9B8A5); // lichen
   static const chinar = Color(0xFFE07A36);
-  static const chinar2 = Color(0xFFF2A868);
+  static const chinar2 = Color(0xFFE4A66F);
   static const onChinar = Color(0xFF2A1306);
   static const river = Color(0xFF82B7C9);
   static const alert = Color(0xFFD2483A);

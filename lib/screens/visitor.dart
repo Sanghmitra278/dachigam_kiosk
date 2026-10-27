@@ -1,4 +1,3 @@
-
 import 'package:dachigam_kiosk/screens/plant_screen.dart';
 import 'package:dachigam_kiosk/screens/visitor_guide_screen.dart';
 import 'package:flutter/material.dart';
@@ -30,11 +29,11 @@ class HomeScreen extends StatelessWidget {
   static const String _hero = 'assets/images/hero_banner.jpg';
 
   Widget _photo(
-    String path, {
-    double? height,
-    double radius = 14,
-    BoxFit fit = BoxFit.cover,
-  }) {
+      String path, {
+        double? height,
+        double radius = 14,
+        BoxFit fit = BoxFit.cover,
+      }) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: Image.asset(
@@ -235,7 +234,8 @@ class HomeScreen extends StatelessWidget {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(22 * scale),
                     child: SizedBox(
-                      height: kiosk ? 410 * scale : 300 * scale,
+                      // Keep the hero cinematic on kiosks, but compact on phones/AVD.
+                      height: kiosk ? 410 * scale : 270 * scale,
                       width: double.infinity,
                       child: Stack(
                         fit: StackFit.expand,
@@ -260,9 +260,9 @@ class HomeScreen extends StatelessWidget {
                             ),
                           ),
                           Positioned(
-                            left: 22 * scale,
-                            right: 22 * scale,
-                            bottom: 22 * scale,
+                            left: (kiosk ? 32 : 16) * scale,
+                            right: (kiosk ? 32 : 16) * scale,
+                            bottom: (kiosk ? 26 : 16) * scale,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -271,81 +271,119 @@ class HomeScreen extends StatelessWidget {
                                   style: tEyebrow().copyWith(
                                     color: K.chinar2,
                                     letterSpacing: 1.5,
+                                    fontSize: kiosk ? 18 * scale : 9.5 * scale,
                                   ),
                                 ),
-                                SizedBox(height: 8 * scale),
+                                SizedBox(height: (kiosk ? 8 : 4) * scale),
                                 Text(
                                   'Dachigam National Park',
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                   style: tDisplay(
-                                    kiosk ? 38 * scale : 30 * scale,
-                                  ).copyWith(color: K.text),
+                                    kiosk ? 38 * scale : 23 * scale,
+                                  ).copyWith(color: K.text, height: 1.05),
                                 ),
-                                SizedBox(height: 6 * scale),
+                                SizedBox(height: 4 * scale),
                                 Text(
                                   'Home of the Hangul, the Kashmir stag',
                                   style: tBody(
-                                    kiosk ? 17 * scale : 14 * scale,
+                                    kiosk ? 17 * scale : 11.5 * scale,
                                     color: K.text,
                                   ),
                                 ),
-                                SizedBox(height: 16 * scale),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    // Introduction video
-                                    FilledButton.icon(
+                                SizedBox(height: (kiosk ? 16 : 10) * scale),
+                                // Compact responsive actions for phone/AVD; flexible
+                                // buttons stay side-by-side whenever they fit.
+                                LayoutBuilder(
+                                  builder: (context, heroActions) {
+                                    final compactRow =
+                                        !kiosk && heroActions.maxWidth >= 270;
+                                    final buttonStyle = FilledButton.styleFrom(
+                                      backgroundColor: K.chinar,
+                                      foregroundColor: K.onChinar,
+                                      minimumSize: Size(
+                                        0,
+                                        kiosk ? 50 * scale : 34 * scale,
+                                      ),
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: kiosk ? 18 * scale : 8 * scale,
+                                        vertical: kiosk ? 14 * scale : 7 * scale,
+                                      ),
+                                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                      visualDensity: VisualDensity.compact,
+                                    );
+
+                                    final filmButton = FilledButton.icon(
                                       onPressed: () => go(
                                         const IntroVideoScreen(),
                                         'intro-video',
                                         'intro-video',
                                       ),
-                                      style: FilledButton.styleFrom(
-                                        backgroundColor: K.chinar,
-                                        foregroundColor: K.onChinar,
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 18 * scale,
-                                          vertical: 14 * scale,
-                                        ),
+                                      style: buttonStyle,
+                                      icon: Icon(
+                                        Icons.play_circle_outline,
+                                        size: kiosk ? 22 * scale : 14 * scale,
                                       ),
-                                      icon: const Icon(Icons.play_circle_outline),
                                       label: Text(
                                         'Watch Introduction Film',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         style: tBody(
-                                          13 * scale,
+                                          kiosk ? 13 * scale : 9.5 * scale,
                                           color: K.onChinar,
                                           weight: FontWeight.w600,
                                         ),
                                       ),
-                                    ),
+                                    );
 
-                                    SizedBox(height: 12 * scale),
-
-                                    // Visitor guide PDF
-                                    FilledButton.icon(
+                                    final guideButton = FilledButton.icon(
                                       onPressed: () => go(
                                         const VisitorGuideScreen(),
                                         'visitor-guide',
                                         'visitor-guide',
                                       ),
-                                      style: FilledButton.styleFrom(
-                                        backgroundColor: K.chinar,
-                                        foregroundColor: K.onChinar,
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 18 * scale,
-                                          vertical: 14 * scale,
-                                        ),
+                                      style: buttonStyle,
+                                      icon: Icon(
+                                        Icons.menu_book_outlined,
+                                        size: kiosk ? 22 * scale : 14 * scale,
                                       ),
-                                      icon: const Icon(Icons.menu_book_outlined),
                                       label: Text(
                                         'Read Visitor Guide',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         style: tBody(
-                                          13 * scale,
+                                          kiosk ? 13 * scale : 9.5 * scale,
                                           color: K.onChinar,
                                           weight: FontWeight.w600,
                                         ),
                                       ),
-                                    ),
-                                  ],
+                                    );
+
+                                    if (kiosk) {
+                                      return Wrap(
+                                        spacing: 10 * scale,
+                                        runSpacing: 8 * scale,
+                                        children: [filmButton, guideButton],
+                                      );
+                                    }
+                                    if (compactRow) {
+                                      return Row(
+                                        children: [
+                                          Expanded(child: filmButton),
+                                          SizedBox(width: 7 * scale),
+                                          Expanded(child: guideButton),
+                                        ],
+                                      );
+                                    }
+                                    return Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        filmButton,
+                                        SizedBox(height: 7 * scale),
+                                        guideButton,
+                                      ],
+                                    );
+                                  },
                                 )
                               ],
                             ),
@@ -438,70 +476,70 @@ class HomeScreen extends StatelessWidget {
                       color: K.ink1,
                       child: kiosk
                           ? Row(
-                              children: [
-                                Expanded(
-                                  flex: 5,
-                                  child: _photo(
-                                    'assets/images/did_you_know.jpg',
-                                    height: 170 * scale,
-                                    radius: 0,
-                                  ),
-                                ),
-                                Expanded(
-                                  flex: 6,
-                                  child: Padding(
-                                    padding: EdgeInsets.all(22 * scale),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          'DID YOU KNOW?',
-                                          style: tEyebrow().copyWith(
-                                            color: K.chinar2,
-                                          ),
-                                        ),
-                                        SizedBox(height: 10 * scale),
-                                        Text(
-                                          'Hangul stags shed their antlers every spring and grow a new set by autumn.',
-                                          style: tBody(16 * scale),
-                                        ),
-                                      ],
+                        children: [
+                          Expanded(
+                            flex: 5,
+                            child: _photo(
+                              'assets/images/did_you_know.jpg',
+                              height: 170 * scale,
+                              radius: 0,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 6,
+                            child: Padding(
+                              padding: EdgeInsets.all(22 * scale),
+                              child: Column(
+                                crossAxisAlignment:
+                                CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'DID YOU KNOW?',
+                                    style: tEyebrow().copyWith(
+                                      color: K.chinar2,
                                     ),
                                   ),
-                                ),
-                              ],
-                            )
-                          : Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                _photo(
-                                  'assets/images/did_you_know.jpg',
-                                  height: 150 * scale,
-                                  radius: 0,
-                                ),
-                                Padding(
-                                  padding: EdgeInsets.all(15 * scale),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        'DID YOU KNOW?',
-                                        style: tEyebrow().copyWith(
-                                          color: K.chinar2,
-                                        ),
-                                      ),
-                                      SizedBox(height: 6 * scale),
-                                      Text(
-                                        'Hangul stags shed their antlers every spring and grow a new set by autumn.',
-                                        style: tBody(13 * scale),
-                                      ),
-                                    ],
+                                  SizedBox(height: 10 * scale),
+                                  Text(
+                                    'Hangul stags shed their antlers every spring and grow a new set by autumn.',
+                                    style: tBody(16 * scale),
                                   ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                          : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _photo(
+                            'assets/images/did_you_know.jpg',
+                            height: 150 * scale,
+                            radius: 0,
+                          ),
+                          Padding(
+                            padding: EdgeInsets.all(15 * scale),
+                            child: Column(
+                              crossAxisAlignment:
+                              CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'DID YOU KNOW?',
+                                  style: tEyebrow().copyWith(
+                                    color: K.chinar2,
+                                  ),
+                                ),
+                                SizedBox(height: 6 * scale),
+                                Text(
+                                  'Hangul stags shed their antlers every spring and grow a new set by autumn.',
+                                  style: tBody(13 * scale),
                                 ),
                               ],
                             ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
 
@@ -531,7 +569,7 @@ class HomeScreen extends StatelessWidget {
                               image: 'wildlife.jpg',
                               title: 'Wildlife',
                               description:
-                                  'Meet the park’s remarkable species.',
+                              'Meet the park’s remarkable species.',
                               scale: scale,
                               onTap: () =>
                                   go(const WildlifeScreen(), 'wildlife'),
@@ -567,12 +605,13 @@ class HomeScreen extends StatelessWidget {
                                 description: 'Explore the park’s natural story.',
                                 scale: scale,
                                 onTap: () => go(
-                                   AttractionScreen(id: 'main-gate'),
+                                  AttractionScreen(id: 'main-gate'),
                                   'about',
                                 ),
                               ),
                             ),
                           ),
+
                         ],
                       );
                     },
@@ -684,114 +723,114 @@ class _GalleryScreenState extends State<GalleryScreen> {
           photos.isEmpty
               ? const _Empty('No photos yet.')
               : Grid2([
-                  for (var i = 0; i < photos.length; i++)
-                    GestureDetector(
-                      onTap: () {
-                        store.track('item', 'gallery', str(photos[i]['id']));
-                        openFull(PhotoViewer(start: i));
-                      },
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(Sz.f(8)),
-                        child: Stack(
-                          children: [
-                            MediaImage(str(photos[i]['src']), aspect: 4 / 5),
-                            Positioned(
-                              left: 0,
-                              right: 0,
-                              bottom: 0,
-                              child: Container(
-                                padding: EdgeInsets.fromLTRB(
-                                  Sz.f(7),
-                                  Sz.f(16),
-                                  Sz.f(7),
-                                  Sz.f(6),
-                                ),
-                                decoration: const BoxDecoration(
-                                  gradient: LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter,
-                                    colors: [
-                                      Color(0x0008140F),
-                                      Color(0xE608140F),
-                                    ],
-                                  ),
-                                ),
-                                child: Text(
-                                  str(photos[i]['title']),
-                                  style: tBody(9, weight: FontWeight.w500),
-                                ),
-                              ),
+            for (var i = 0; i < photos.length; i++)
+              GestureDetector(
+                onTap: () {
+                  store.track('item', 'gallery', str(photos[i]['id']));
+                  openFull(PhotoViewer(start: i));
+                },
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(Sz.f(8)),
+                  child: Stack(
+                    children: [
+                      MediaImage(str(photos[i]['src']), aspect: 4 / 5),
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        child: Container(
+                          padding: EdgeInsets.fromLTRB(
+                            Sz.f(7),
+                            Sz.f(16),
+                            Sz.f(7),
+                            Sz.f(6),
+                          ),
+                          decoration: const BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Color(0x0008140F),
+                                Color(0xE608140F),
+                              ],
                             ),
-                          ],
+                          ),
+                          child: Text(
+                            str(photos[i]['title']),
+                            style: tBody(9, weight: FontWeight.w500),
+                          ),
                         ),
                       ),
-                    ),
-                ])
+                    ],
+                  ),
+                ),
+              ),
+          ])
         else
           videos.isEmpty
               ? const _Empty('No videos yet.')
               : Grid2([
-                  for (final v in videos)
-                    Material(
-                      color: K.ink1,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(Sz.f(9)),
-                        side: const BorderSide(color: K.line),
+            for (final v in videos)
+              Material(
+                color: K.ink1,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(Sz.f(9)),
+                  side: const BorderSide(color: K.line),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () {
+                    store.track('item', 'gallery', str(v['id']));
+                    openFull(VideoPage(video: v));
+                  },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          MediaImage(
+                            str(v['poster']).isEmpty
+                                ? 'media/art/dusk-500.jpg'
+                                : str(v['poster']),
+                            aspect: 16 / 9,
+                          ),
+                          Container(
+                            width: Sz.f(40),
+                            height: Sz.f(40),
+                            decoration: BoxDecoration(
+                              color: K.ink0.withValues(alpha: 0.7),
+                              shape: BoxShape.circle,
+                              border: Border.all(color: K.text, width: 2),
+                            ),
+                            child: Icon(
+                              Icons.play_arrow,
+                              color: K.text,
+                              size: Sz.f(24),
+                            ),
+                          ),
+                        ],
                       ),
-                      clipBehavior: Clip.antiAlias,
-                      child: InkWell(
-                        onTap: () {
-                          store.track('item', 'gallery', str(v['id']));
-                          openFull(VideoPage(video: v));
-                        },
+                      Padding(
+                        padding: EdgeInsets.all(Sz.f(8)),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                MediaImage(
-                                  str(v['poster']).isEmpty
-                                      ? 'media/art/dusk-500.jpg'
-                                      : str(v['poster']),
-                                  aspect: 16 / 9,
-                                ),
-                                Container(
-                                  width: Sz.f(40),
-                                  height: Sz.f(40),
-                                  decoration: BoxDecoration(
-                                    color: K.ink0.withValues(alpha: 0.7),
-                                    shape: BoxShape.circle,
-                                    border: Border.all(color: K.text, width: 2),
-                                  ),
-                                  child: Icon(
-                                    Icons.play_arrow,
-                                    color: K.text,
-                                    size: Sz.f(24),
-                                  ),
-                                ),
-                              ],
+                            Pill(
+                              str(v['kind']).isEmpty
+                                  ? 'Video'
+                                  : str(v['kind']),
                             ),
-                            Padding(
-                              padding: EdgeInsets.all(Sz.f(8)),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Pill(
-                                    str(v['kind']).isEmpty
-                                        ? 'Video'
-                                        : str(v['kind']),
-                                  ),
-                                  SizedBox(height: Sz.f(4)),
-                                  Text(str(v['title']), style: tDisplay(12)),
-                                ],
-                              ),
-                            ),
+                            SizedBox(height: Sz.f(4)),
+                            Text(str(v['title']), style: tDisplay(12)),
                           ],
                         ),
                       ),
-                    ),
-                ]),
+                    ],
+                  ),
+                ),
+              ),
+          ]),
       ],
     );
   }
@@ -899,19 +938,19 @@ class _GuideScreenState extends State<GuideScreen> {
       body = docs.isEmpty
           ? const _Empty('No documents yet.')
           : Column(
-              children: gap([
-                for (final d in docs)
-                  ListRow(
-                    icon: Icons.picture_as_pdf_outlined,
-                    title: str(d['title']),
-                    sub: 'PDF document. Tap to open.',
-                    onTap: () {
-                      store.track('item', 'guide', str(d['id']));
-                      openFull(PdfPage(doc: d));
-                    },
-                  ),
-              ], Sz.f(6)),
-            );
+        children: gap([
+          for (final d in docs)
+            ListRow(
+              icon: Icons.picture_as_pdf_outlined,
+              title: str(d['title']),
+              sub: 'PDF document. Tap to open.',
+              onTap: () {
+                store.track('item', 'guide', str(d['id']));
+                openFull(PdfPage(doc: d));
+              },
+            ),
+        ], Sz.f(6)),
+      );
     }
     return PageList(
       children: [
@@ -967,10 +1006,10 @@ class EmergencyScreen extends StatelessWidget {
                         style: numeric
                             ? tDisplay(24, color: K.alert)
                             : tBody(
-                                9.5,
-                                color: K.gold,
-                                weight: FontWeight.w700,
-                              ),
+                          9.5,
+                          color: K.gold,
+                          weight: FontWeight.w700,
+                        ),
                       ),
                     ),
                     SizedBox(width: Sz.f(8)),

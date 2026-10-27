@@ -14,10 +14,17 @@ late Store store;
 const String appVersion = '2.0.0';
 const String defaultPin = '1234';
 
-Map<String, dynamic> asMap(dynamic v) => v is Map ? v.cast<String, dynamic>() : <String, dynamic>{};
-List<Map<String, dynamic>> asMapList(dynamic v) => v is List ? v.map((e) => asMap(e)).toList() : <Map<String, dynamic>>[];
-List<String> asStrList(dynamic v) => v is List ? v.map((e) => '$e').toList() : <String>[];
+Map<String, dynamic> asMap(dynamic v) =>
+    v is Map ? v.cast<String, dynamic>() : <String, dynamic>{};
+
+List<Map<String, dynamic>> asMapList(dynamic v) =>
+    v is List ? v.map((e) => asMap(e)).toList() : <Map<String, dynamic>>[];
+
+List<String> asStrList(dynamic v) =>
+    v is List ? v.map((e) => '$e').toList() : <String>[];
+
 String str(dynamic v) => v == null ? '' : '$v';
+
 num asNum(dynamic v, [num d = 0]) => v is num ? v : (num.tryParse('$v') ?? d);
 
 String hashPin(String p) {
@@ -29,7 +36,8 @@ String hashPin(String p) {
   return h.toRadixString(16);
 }
 
-String uid(String prefix) => '$prefix${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}${math.Random().nextInt(1 << 20).toRadixString(36)}';
+String uid(String prefix) =>
+    '$prefix${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}${math.Random().nextInt(1 << 20).toRadixString(36)}';
 
 String dayKey(int ms) {
   final d = DateTime.fromMillisecondsSinceEpoch(ms);
@@ -40,12 +48,14 @@ String dayKey(int ms) {
 class MediaRef {
   final String? file;
   final String? asset;
+
   const MediaRef({this.file, this.asset});
 }
 
 class Store extends ChangeNotifier {
   late Directory docs;
-  late Map<String, dynamic> base; // content from the imported package or the bundled assets
+  late Map<String, dynamic>
+  base; // content from the imported package or the bundled assets
   late Map<String, dynamic> c; // live content (admin edits included)
   String? importedDir; // docs/content when a content package was imported
   String? contentError;
@@ -82,19 +92,29 @@ class Store extends ChangeNotifier {
         imported = asMap(jsonDecode(await imp.readAsString()));
         importedDir = '${docs.path}/content';
       } catch (e) {
-        contentError = 'The imported content.json has an error ($e). Showing the built-in content.';
+        contentError =
+            'The imported content.json has an error ($e). Showing the built-in content.';
       }
     }
-    base = imported ?? asMap(jsonDecode(await rootBundle.loadString('assets/content/content.json')));
+    base =
+        imported ??
+        asMap(
+          jsonDecode(
+            await rootBundle.loadString('assets/content/content.json'),
+          ),
+        );
     final ov = await _readJson('content_override.json');
-    if (ov is Map && ov['data'] is Map && asNum(ov['baseVersion']) >= asNum(base['version'])) {
+    if (ov is Map &&
+        ov['data'] is Map &&
+        asNum(ov['baseVersion']) >= asNum(base['version'])) {
       c = asMap(ov['data']);
     } else {
       c = _clone(base);
     }
   }
 
-  Map<String, dynamic> _clone(Map<String, dynamic> m) => asMap(jsonDecode(jsonEncode(m)));
+  Map<String, dynamic> _clone(Map<String, dynamic> m) =>
+      asMap(jsonDecode(jsonEncode(m)));
 
   Future<dynamic> _readJson(String name) async {
     try {
@@ -116,10 +136,20 @@ class Store extends ChangeNotifier {
 
   // ---------- content ----------
   Map<String, dynamic> get meta => asMap(c['meta']);
+
   Map<String, dynamic> get park => asMap(c['park']);
+
   List<Map<String, dynamic>> list(String key) => asMapList(c[key]);
-  int get idleSeconds => asNum(settings['idleSeconds'] ?? asMap(c['settings'])['idleSeconds'], 60).toInt();
-  int get slideSeconds => asNum(settings['slideSeconds'] ?? asMap(c['settings'])['slideSeconds'], 7).toInt();
+
+  int get idleSeconds => asNum(
+    settings['idleSeconds'] ?? asMap(c['settings'])['idleSeconds'],
+    60,
+  ).toInt();
+
+  int get slideSeconds => asNum(
+    settings['slideSeconds'] ?? asMap(c['settings'])['slideSeconds'],
+    7,
+  ).toInt();
 
   dynamic getPath(String path) {
     dynamic o = c;
@@ -144,7 +174,11 @@ class Store extends ChangeNotifier {
   }
 
   Future<void> saveContent() async {
-    await _writeJson('content_override.json', {'baseVersion': base['version'] ?? 0, 'saved': DateTime.now().millisecondsSinceEpoch, 'data': c});
+    await _writeJson('content_override.json', {
+      'baseVersion': base['version'] ?? 0,
+      'saved': DateTime.now().millisecondsSinceEpoch,
+      'data': c,
+    });
     notifyListeners();
   }
 
@@ -155,12 +189,14 @@ class Store extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get hasOverride => File('${docs.path}/content_override.json').existsSync();
+  bool get hasOverride =>
+      File('${docs.path}/content_override.json').existsSync();
 
   // ---------- media ----------
   MediaRef mediaRef(String? src) {
     final s = src ?? '';
-    if (s.startsWith('local:')) return MediaRef(file: '${docs.path}/${s.substring(6)}');
+    if (s.startsWith('local:'))
+      return MediaRef(file: '${docs.path}/${s.substring(6)}');
     if (importedDir != null) {
       final f = File('$importedDir/$s');
       if (f.existsSync()) return MediaRef(file: f.path);
@@ -170,7 +206,9 @@ class Store extends ChangeNotifier {
 
   ImageProvider image(String? src) {
     final r = mediaRef(src);
-    return r.file != null ? FileImage(File(r.file!)) as ImageProvider : AssetImage(r.asset!);
+    return r.file != null
+        ? FileImage(File(r.file!)) as ImageProvider
+        : AssetImage(r.asset!);
   }
 
   Future<String> readText(String path) async {
@@ -209,6 +247,7 @@ class Store extends ChangeNotifier {
 
   // ---------- analytics ----------
   List<dynamic> get sessions => analytics['sessions'] as List;
+
   List<dynamic> get events => analytics['events'] as List;
 
   void activity() {
@@ -236,13 +275,21 @@ class Store extends ChangeNotifier {
     if (adminOpen) return;
     if (session == null) startSession();
     session!['n'] = asNum(session!['n']) + 1;
-    events.add({'t': DateTime.now().millisecondsSinceEpoch, 'k': kind, 'sec': section, 'id': id, 'q': q});
+    events.add({
+      't': DateTime.now().millisecondsSinceEpoch,
+      'k': kind,
+      'sec': section,
+      'id': id,
+      'q': q,
+    });
     _persistAnalytics();
   }
 
   void _persistAnalytics() {
-    if (events.length > 20000) analytics['events'] = events.sublist(events.length - 20000);
-    if (sessions.length > 5000) analytics['sessions'] = sessions.sublist(sessions.length - 5000);
+    if (events.length > 20000)
+      analytics['events'] = events.sublist(events.length - 20000);
+    if (sessions.length > 5000)
+      analytics['sessions'] = sessions.sublist(sessions.length - 5000);
     _writeJson('analytics.json', analytics);
   }
 
@@ -255,21 +302,61 @@ class Store extends ChangeNotifier {
   void loadDemoAnalytics() {
     final now = DateTime.now().millisecondsSinceEpoch;
     final r = math.Random(7);
-    const secs = ['wildlife', 'species', 'maps', 'gallery', 'guide', 'attractions', 'flora', 'emergency', 'feedback'];
+    const secs = [
+      'wildlife',
+      'species',
+      'maps',
+      'gallery',
+      'guide',
+      'attractions',
+      'flora',
+      'emergency',
+      'feedback',
+    ];
     final sp = list('species');
     for (var d = 13; d >= 0; d--) {
       final n = (18 + r.nextDouble() * 40 - (d == 0 ? 20 : 0)).round();
       for (var i = 0; i < n; i++) {
         final s = now - d * 86400000 - (r.nextDouble() * 8 * 3600000).round();
-        sessions.add({'s': s, 'e': s + 30000 + (r.nextDouble() * 240000).round(), 'n': 2 + r.nextInt(9), 'demo': true});
+        sessions.add({
+          's': s,
+          'e': s + 30000 + (r.nextDouble() * 240000).round(),
+          'n': 2 + r.nextInt(9),
+          'demo': true,
+        });
         for (var k = 0; k < 3; k++) {
-          final sec = secs[(r.nextDouble() * r.nextDouble() * secs.length).floor()];
-          events.add({'t': s + k * 9000, 'k': 'view', 'sec': sec, 'id': sec == 'species' && sp.isNotEmpty ? sp[(r.nextDouble() * r.nextDouble() * sp.length).floor()]['id'] : '', 'q': '', 'demo': true});
+          final sec =
+              secs[(r.nextDouble() * r.nextDouble() * secs.length).floor()];
+          events.add({
+            't': s + k * 9000,
+            'k': 'view',
+            'sec': sec,
+            'id': sec == 'species' && sp.isNotEmpty
+                ? sp[(r.nextDouble() * r.nextDouble() * sp.length)
+                      .floor()]['id']
+                : '',
+            'q': '',
+            'demo': true,
+          });
         }
       }
     }
-    for (final q in ['hangul', 'bear', 'permit', 'timings', 'marsar', 'hokersar']) {
-      events.add({'t': now, 'k': 'search', 'sec': 'search', 'id': '', 'q': q, 'demo': true});
+    for (final q in [
+      'hangul',
+      'bear',
+      'permit',
+      'timings',
+      'marsar',
+      'hokersar',
+    ]) {
+      events.add({
+        't': now,
+        'k': 'search',
+        'sec': 'search',
+        'id': '',
+        'q': q,
+        'demo': true,
+      });
     }
     sessions.sort((a, b) => asNum(a['s']).compareTo(asNum(b['s'])));
     _persistAnalytics();
@@ -277,7 +364,8 @@ class Store extends ChangeNotifier {
   }
 
   // ---------- settings ----------
-  bool checkPin(String p) => hashPin(p) == (settings['pinHash'] ?? hashPin(defaultPin));
+  bool checkPin(String p) =>
+      hashPin(p) == (settings['pinHash'] ?? hashPin(defaultPin));
 
   Future<void> setPin(String p) async {
     settings['pinHash'] = hashPin(p);
@@ -295,7 +383,10 @@ class Store extends ChangeNotifier {
     final media = <Map<String, dynamic>>[];
     if (withMedia) {
       for (final f in localMedia()) {
-        media.add({'name': f.uri.pathSegments.last, 'data': base64Encode(await f.readAsBytes())});
+        media.add({
+          'name': f.uri.pathSegments.last,
+          'data': base64Encode(await f.readAsBytes()),
+        });
       }
     }
     final b = {
@@ -331,7 +422,8 @@ class Store extends ChangeNotifier {
         await out.writeAsBytes(f.content as List<int>);
         count++;
       }
-      if (count == 0) return 'No content folder found in this zip. It must contain content/content.json.';
+      if (count == 0)
+        return 'No content folder found in this zip. It must contain content/content.json.';
       await _loadContent();
       notifyListeners();
       return 'Content package imported ($count files). Content version ${base['version']}.';
@@ -345,7 +437,8 @@ class Store extends ChangeNotifier {
       analytics['events'] ??= [];
       settings = asMap(j['settings']);
       for (final m in asMapList(j['media'])) {
-        await File('${docs.path}/media/${m['name']}').writeAsBytes(base64Decode(str(m['data'])));
+        await File('${docs.path}/media/${m['name']}')
+            .writeAsBytes(base64Decode(str(m['data'])));
       }
       await saveContent();
       await _writeJson('feedback.json', feedback);
@@ -373,6 +466,7 @@ class Store extends ChangeNotifier {
 /// Native kiosk lock (Android lock-task mode). See MainActivity.kt.
 class Kiosk {
   static const _ch = MethodChannel('dachigam/kiosk');
+
   static Future<bool> isDeviceOwner() async {
     try {
       return (await _ch.invokeMethod<bool>('isDeviceOwner')) ?? false;

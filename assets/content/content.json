@@ -56,7 +56,7 @@
         "Population of only a few hundred animals",
         "Rut (mating season) from September to October"
       ],
-      "image": "media/art/autumn-11.jpg"
+      "image": "assets/images/wildlife/hangul_kashmir_stag.jpg"
     },
     {
       "id": "black-bear",
@@ -71,7 +71,7 @@
         "Sleeps through the coldest months",
         "Strong climber"
       ],
-      "image": "media/art/forest-21.jpg"
+      "image": "wildlife/asiatic_black_bear.jpg"
     },
     {
       "id": "brown-bear",
@@ -85,7 +85,7 @@
         "Lives above the tree line",
         "Much rarer than the black bear"
       ],
-      "image": "media/art/meadow-31.jpg"
+      "image": "wildlife/himalayan_brown_bear.jpg"
     },
     {
       "id": "leopard",
@@ -99,7 +99,7 @@
         "Main predator of Hangul fawns",
         "Seldom seen in daylight"
       ],
-      "image": "media/art/dusk-41.jpg"
+      "image": "wildlife/common_leopard.jpg"
     },
     {
       "id": "musk-deer",
@@ -113,7 +113,7 @@
         "Has no antlers",
         "Males carry long upper canines"
       ],
-      "image": "media/art/snow-51.jpg"
+      "image": "wildlife/musk_deer.jpg"
     },
     {
       "id": "serow",
@@ -169,7 +169,7 @@
         "Digs for roots and tubers",
         "Females are mottled brown"
       ],
-      "image": "media/art/snow-91.jpg"
+      "image": "wildlife/himalayan_monal.jpg"
     },
     {
       "id": "koklass",
@@ -183,7 +183,7 @@
         "Calls at first light",
         "Males have long ear tufts"
       ],
-      "image": "media/art/forest-101.jpg"
+      "image": "wildlife/koklass_pheasant.jpg"
     },
     {
       "id": "kashmir-flycatcher",

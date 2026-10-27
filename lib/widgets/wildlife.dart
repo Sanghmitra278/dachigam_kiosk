@@ -17,6 +17,48 @@ class WildlifeScreen extends StatefulWidget {
 class _WildlifeScreenState extends State<WildlifeScreen> {
   String filter = 'All';
 
+  static const _forest = Color(0xFF0A1B13);
+  static const _panel = Color(0xFF10271C);
+  static const _panelBorder = Color(0xFF2D4B3A);
+  static const _cream = Color(0xFFF3F0E6);
+  static const _soft = Color(0xFFB5C5B7);
+  static const _leaf = Color(0xFFB9D4B7);
+  static const _orange = Color(0xFFE98A3A);
+
+  /// Uses the dedicated local wildlife image when a species name matches.
+  /// Keep the fallback so existing data images still work for other species.
+  String _speciesImage(Map<String, dynamic> species) {
+    final name = str(species['name']).toLowerCase();
+    final id = str(species['id']).toLowerCase();
+    final key = '$name $id';
+
+    const localImages = <String, String>{
+      'hangul': 'assets/images/wildlife/hangul_kashmir_stag.jpg',
+      'kashmir stag': 'assets/images/wildlife/hangul_kashmir_stag.jpg',
+      'asiatic black bear': 'assets/images/wildlife/asiatic_black_bear.jpg',
+      'snow leopard': 'assets/images/wildlife/snow_leopard.jpg',
+      'common leopard': 'assets/images/wildlife/common_leopard.jpg',
+      'himalayan brown bear': 'assets/images/wildlife/himalayan_brown_bear.jpg',
+      'himalayan monal': 'assets/images/wildlife/himalayan_monal.jpg',
+      'western tragopan': 'assets/images/wildlife/western_tragopan.jpg',
+      'koklass pheasant': 'assets/images/wildlife/koklass_pheasant.jpg',
+      'golden eagle': 'assets/images/wildlife/golden_eagle.jpg',
+      'himalayan griffon':
+          'assets/images/wildlife/himalayan_griffon_vulture.jpg',
+      'griffon vulture': 'assets/images/wildlife/himalayan_griffon_vulture.jpg',
+      'red fox': 'assets/images/wildlife/red_fox.jpg',
+      'musk deer': 'assets/images/wildlife/musk_deer.jpg',
+    };
+
+    for (final entry in localImages.entries) {
+      if (key.contains(entry.key)) return entry.value;
+    }
+
+    final existing = str(species['image']).trim();
+    if (existing.isNotEmpty) return existing;
+    return 'assets/images/wildlife/hangul_kashmir_stag.jpg';
+  }
+
   @override
   Widget build(BuildContext context) {
     final list = store.list('species').where((s) {
@@ -29,85 +71,252 @@ class _WildlifeScreenState extends State<WildlifeScreen> {
 
     return PageList(
       children: [
-        const SectionHead(
-          'WILDLIFE DATABASE',
-          'Wildlife of Dachigam',
-          intro: 'Discover the animals and birds that inhabit this remarkable Himalayan landscape.',
-        ),
-        SizedBox(height: Sz.f(8)),
-        Wrap(
-          spacing: Sz.f(8),
-          runSpacing: Sz.f(8),
-          children: [
-            _FilterChip(label: 'All species', selected: filter == 'All', onTap: () => setState(() => filter = 'All')),
-            _FilterChip(label: 'Mammals', selected: filter == 'Mammal', onTap: () => setState(() => filter = 'Mammal')),
-            _FilterChip(label: 'Birds', selected: filter == 'Bird', onTap: () => setState(() => filter = 'Bird')),
-          ],
-        ),
-        SizedBox(height: Sz.f(14)),
+        _introHeader(list.length),
+        SizedBox(height: Sz.f(16)),
+        _filterRow(),
+        SizedBox(height: Sz.f(20)),
         Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(filter == 'All' ? 'Explore species' : '$filter species', style: tDisplay(15)),
-            const Spacer(),
-            Text('${list.length} species', style: tBody(10, color: K.muted)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    filter == 'All' ? 'Explore species' : '$filter species',
+                    style: tDisplay(18, color: _cream).copyWith(height: 1.1),
+                  ),
+                  SizedBox(height: Sz.f(4)),
+                  Text(
+                    'Discover the wildlife of the Himalayas',
+                    style: tBody(10, color: _soft),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: Sz.f(10),
+                vertical: Sz.f(6),
+              ),
+              decoration: BoxDecoration(
+                color: _panel,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: _panelBorder),
+              ),
+              child: Text(
+                '${list.length} species',
+                style: tBody(9, color: _leaf, weight: FontWeight.w700),
+              ),
+            ),
           ],
         ),
-        SizedBox(height: Sz.f(10)),
+        SizedBox(height: Sz.f(12)),
         _ResponsiveSpeciesGrid(
           children: [
             for (final s in list)
               InfoCard(
-                image: str(s['image']),
+                image: _speciesImage(s),
                 title: str(s['name']),
                 sub: str(s['sci']),
                 status: str(s['status']),
                 heroTag: 'species-${str(s['id'])}',
-                onTap: () => go(SpeciesScreen(id: str(s['id'])), 'species', str(s['id'])),
+                onTap: () => go(
+                  SpeciesScreen(id: str(s['id'])),
+                  'species',
+                  str(s['id']),
+                ),
               ),
           ],
         ),
-        SizedBox(height: Sz.f(12)),
+        SizedBox(height: Sz.f(14)),
         sampleNotice(),
       ],
+    );
+  }
+
+  Widget _introHeader(int count) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(Sz.f(18)),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF183A29), Color(0xFF10251A), Color(0xFF0D1E15)],
+        ),
+        borderRadius: BorderRadius.circular(Sz.f(18)),
+        border: Border.all(color: const Color(0xFF345B42)),
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            right: -Sz.f(7),
+            top: -Sz.f(12),
+            child: Icon(
+              Icons.forest_rounded,
+              size: Sz.f(94),
+              color: Colors.white.withValues(alpha: 0.045),
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: Sz.f(9),
+                      vertical: Sz.f(5),
+                    ),
+                    decoration: BoxDecoration(
+                      color: _leaf.withValues(alpha: 0.10),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: _leaf.withValues(alpha: 0.24)),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.eco_outlined, color: _leaf, size: Sz.f(12)),
+                        SizedBox(width: Sz.f(5)),
+                        Text(
+                          'WILDLIFE DATABASE',
+                          style: tBody(
+                            8,
+                            color: _leaf,
+                            weight: FontWeight.w800,
+                          ).copyWith(letterSpacing: 1.1),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Spacer(),
+                  Icon(Icons.pets_outlined, color: _orange, size: Sz.f(20)),
+                ],
+              ),
+              SizedBox(height: Sz.f(12)),
+              Text(
+                'Wildlife of Dachigam',
+                style: tDisplay(
+                  23,
+                  color: _cream,
+                ).copyWith(height: 1.08, fontWeight: FontWeight.w800),
+              ),
+              SizedBox(height: Sz.f(7)),
+              Text(
+                'Meet the animals and birds that call this remarkable '
+                'Himalayan landscape home.',
+                style: tBody(11, color: _soft).copyWith(height: 1.5),
+              ),
+              SizedBox(height: Sz.f(14)),
+              Row(
+                children: [
+                  _miniStat(Icons.forest_outlined, 'Himalayan habitat'),
+                  SizedBox(width: Sz.f(12)),
+                  _miniStat(Icons.visibility_outlined, '$count listed'),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _miniStat(IconData icon, String label) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, color: _orange, size: Sz.f(13)),
+        SizedBox(width: Sz.f(5)),
+        Text(label, style: tBody(9, color: _cream)),
+      ],
+    );
+  }
+
+  Widget _filterRow() {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          _FilterChip(
+            label: 'All species',
+            icon: Icons.grid_view_rounded,
+            selected: filter == 'All',
+            onTap: () => setState(() => filter = 'All'),
+          ),
+          SizedBox(width: Sz.f(8)),
+          _FilterChip(
+            label: 'Mammals',
+            icon: Icons.pets_outlined,
+            selected: filter == 'Mammal',
+            onTap: () => setState(() => filter = 'Mammal'),
+          ),
+          SizedBox(width: Sz.f(8)),
+          _FilterChip(
+            label: 'Birds',
+            icon: Icons.flutter_dash_rounded,
+            selected: filter == 'Bird',
+            onTap: () => setState(() => filter = 'Bird'),
+          ),
+        ],
+      ),
     );
   }
 }
 
 class _FilterChip extends StatelessWidget {
   final String label;
+  final IconData icon;
   final bool selected;
   final VoidCallback onTap;
 
   const _FilterChip({
     required this.label,
+    required this.icon,
     required this.selected,
     required this.onTap,
   });
 
+  static const _panel = Color(0xFF10271C);
+  static const _border = Color(0xFF2D4B3A);
+  static const _cream = Color(0xFFF3F0E6);
+  static const _soft = Color(0xFFB5C5B7);
+  static const _orange = Color(0xFFE98A3A);
+
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: K.ink1,
+      color: selected ? _orange : _panel,
       shape: StadiumBorder(
-        side: BorderSide(
-          color: selected ? K.muted : K.line,
-          width: selected ? 1.5 : 1,
-        ),
+        side: BorderSide(color: selected ? _orange : _border, width: 1),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: Sz.f(14),
+            horizontal: Sz.f(12),
             vertical: Sz.f(9),
           ),
-          child: Text(
-            label,
-            style: tBody(
-              11,
-              color: selected ? Colors.white : K.muted,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: Sz.f(13),
+                color: selected ? const Color(0xFF1A2118) : _soft,
+              ),
+              SizedBox(width: Sz.f(6)),
+              Text(
+                label,
+                style: tBody(
+                  10,
+                  color: selected ? const Color(0xFF1A2118) : _cream,
+                  weight: selected ? FontWeight.w800 : FontWeight.w600,
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -117,6 +326,7 @@ class _FilterChip extends StatelessWidget {
 
 class _ResponsiveSpeciesGrid extends StatelessWidget {
   final List<Widget> children;
+
   const _ResponsiveSpeciesGrid({required this.children});
 
   @override
@@ -124,14 +334,25 @@ class _ResponsiveSpeciesGrid extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
-        final columns = width >= 1500 ? 4 : width >= 1000 ? 3 : 2;
+        final columns = width >= 1500
+            ? 4
+            : width >= 1000
+            ? 3
+            : 2;
+
         return GridView.count(
           crossAxisCount: columns,
           crossAxisSpacing: Sz.f(12),
           mainAxisSpacing: Sz.f(12),
-          childAspectRatio: width >= 1500 ? 0.88 : 0.82,
+          // Keep cards tall enough for names, scientific names and status labels.
+          childAspectRatio: width >= 1500
+              ? 0.88
+              : width >= 600
+              ? 0.76
+              : 0.78,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.zero,
           children: children,
         );
       },

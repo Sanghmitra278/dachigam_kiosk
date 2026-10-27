@@ -11,6 +11,7 @@ import 'package:dachigam_kiosk/store.dart';
 import 'package:dachigam_kiosk/theme.dart';
 import 'package:dachigam_kiosk/widgets/dock.dart';
 import 'package:dachigam_kiosk/widgets/screen_saver.dart';
+import 'package:dachigam_kiosk/widgets/top_bar.dart';
 import 'package:flutter/material.dart';
 
 import 'main.dart';
