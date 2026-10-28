@@ -27,36 +27,75 @@ class _WildlifeScreenState extends State<WildlifeScreen> {
 
   /// Uses the dedicated local wildlife image when a species name matches.
   /// Keep the fallback so existing data images still work for other species.
-  String _speciesImage(Map<String, dynamic> species) {
-    final name = str(species['name']).toLowerCase();
-    final id = str(species['id']).toLowerCase();
-    final key = '$name $id';
 
-    const localImages = <String, String>{
-      'hangul': 'assets/images/wildlife/hangul_kashmir_stag.jpg',
-      'kashmir stag': 'assets/images/wildlife/hangul_kashmir_stag.jpg',
-      'asiatic black bear': 'assets/images/wildlife/asiatic_black_bear.jpg',
-      'snow leopard': 'assets/images/wildlife/snow_leopard.jpg',
-      'common leopard': 'assets/images/wildlife/common_leopard.jpg',
-      'himalayan brown bear': 'assets/images/wildlife/himalayan_brown_bear.jpg',
-      'himalayan monal': 'assets/images/wildlife/himalayan_monal.jpg',
-      'western tragopan': 'assets/images/wildlife/western_tragopan.jpg',
-      'koklass pheasant': 'assets/images/wildlife/koklass_pheasant.jpg',
-      'golden eagle': 'assets/images/wildlife/golden_eagle.jpg',
-      'himalayan griffon':
-          'assets/images/wildlife/himalayan_griffon_vulture.jpg',
-      'griffon vulture': 'assets/images/wildlife/himalayan_griffon_vulture.jpg',
-      'red fox': 'assets/images/wildlife/red_fox.jpg',
-      'musk deer': 'assets/images/wildlife/musk_deer.jpg',
+
+  String _speciesImage(Map<String, dynamic> species) {
+    final id = str(species['id']).toLowerCase().trim();
+    final name = str(species['name']).toLowerCase().trim();
+
+    const basePath = 'assets/content/wildlife/';
+
+    // Match exact species IDs first.
+    const imagesById = <String, String>{
+      'hangul': 'hangul_kashmir_stag.jpg',
+      'black-bear': 'asiatic_black_bear.jpg',
+      'brown-bear': 'himalayan_brown_bear.jpg',
+      'leopard': 'common_leopard.jpg',
+      'musk-deer': 'musk_deer.jpg',
+      'serow': 'serow.png',
+      'marten': 'marten.png',
+      'marmot': 'marmot.png',
+      'monal': 'monal.jpg',
+      'koklass': 'koklass_pheasant.jpg',
+      'kashmir-flycatcher': 'kashmir_flycatcher.jpg',
+      'lammergeier': 'lammergeier.jpg',
+      'golden-oriole': 'golden_oriole.jpg',
+      'pintail': 'pintail.jpg',
+      'mallard': 'mallard.jpg',
+      'greylag': 'greylag.jpg',
     };
 
-    for (final entry in localImages.entries) {
-      if (key.contains(entry.key)) return entry.value;
+    final imageFile = imagesById[id];
+    if (imageFile != null) {
+      return '$basePath$imageFile';
     }
 
-    final existing = str(species['image']).trim();
-    if (existing.isNotEmpty) return existing;
-    return 'assets/images/wildlife/hangul_kashmir_stag.jpg';
+    // Fallback to the species name if its ID is unknown.
+    const imagesByName = <String, String>{
+      'hangul': 'hangul_kashmir_stag.jpg',
+      'kashmir stag': 'hangul_kashmir_stag.jpg',
+      'asiatic black bear': 'asiatic_black_bear.jpg',
+      'himalayan brown bear': 'himalayan_brown_bear.jpg',
+      'common leopard': 'common_leopard.jpg',
+      'kashmir musk deer': 'musk_deer.jpg',
+      'himalayan serow': 'serow.jpg',
+      'yellow-throated marten': 'marten.jpg',
+      'long-tailed marmot': 'marmot.jpg',
+      'himalayan monal': 'monal.jpg',
+      'koklass pheasant': 'koklass_pheasant.jpg',
+      'kashmir flycatcher': 'kashmir_flycatcher.jpg',
+      'bearded vulture': 'lammergeier.jpg',
+      'lammergeier': 'lammergeier.jpg',
+      'golden oriole': 'golden_oriole.jpg',
+      'northern pintail': 'pintail.jpg',
+      'mallard': 'mallard.jpg',
+      'greylag goose': 'greylag.jpg',
+    };
+
+    for (final entry in imagesByName.entries) {
+      if (name == entry.key) {
+        return '$basePath${entry.value}';
+      }
+    }
+
+    // Preserve an existing filename, but keep it inside the wildlife folder.
+    final existing = str(species['image']).trim().replaceAll(r'\', '/');
+    if (existing.isNotEmpty) {
+      final filename = existing.split('/').last;
+      return '$basePath$filename';
+    }
+
+    return '${basePath}hangul_kashmir_stag.jpg';
   }
 
   @override
@@ -311,7 +350,7 @@ class _FilterChip extends StatelessWidget {
               Text(
                 label,
                 style: tBody(
-                  10,
+                  12,
                   color: selected ? const Color(0xFF1A2118) : _cream,
                   weight: selected ? FontWeight.w800 : FontWeight.w600,
                 ),

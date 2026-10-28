@@ -88,7 +88,7 @@ class Pill extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: tBody(7.5, color: K.gold, weight: FontWeight.w700),
+        style: tBody(9, color: K.gold, weight: FontWeight.w700),
       ),
     );
   }
@@ -310,7 +310,7 @@ class Btn extends StatelessWidget {
               Text(
                 label,
                 style: tBody(
-                  small ? 9 : 10.5,
+                  small ? 9 : 11,
                   color: fg,
                   weight: FontWeight.w700,
                 ),
@@ -407,9 +407,9 @@ class KV extends StatelessWidget {
               children: [
                 SizedBox(
                   width: Sz.f(110),
-                  child: Text(r[0], style: tBody(10, color: K.muted)),
+                  child: Text(r[0], style: tBody(12, color: K.muted)),
                 ),
-                Expanded(child: Text(r[1], style: tBody(10))),
+                Expanded(child: Text(r[1], style: tBody(11))),
               ],
             ),
         ], Sz.f(5)),

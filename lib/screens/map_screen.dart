@@ -235,10 +235,11 @@ class _MapScreenState extends State<MapScreen> {
 
   Color _fill(GeoFeature f) {
     if (f.kind == 'lake') return K.river.withValues(alpha: 0.8);
-    if (f.kind == 'zone')
+    if (f.kind == 'zone') {
       return (f.name.contains('Upper') ? K.zoneHigh : K.zoneLow).withValues(
         alpha: 0.45,
       );
+    }
     return K.muted.withValues(alpha: 0.3);
   }
 
@@ -848,38 +849,38 @@ class _MapScreenState extends State<MapScreen> {
                         _reset();
                       },
                     ),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: Sz.f(9),
-                        vertical: Sz.f(6),
-                      ),
-                      decoration: BoxDecoration(
-                        color: K.chinar.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(Sz.f(20)),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: Sz.f(7),
-                            height: Sz.f(7),
-                            decoration: const BoxDecoration(
-                              color: K.chinar,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          SizedBox(width: Sz.f(5)),
-                          Text(
-                            !ready ? 'LOADING GIS' : 'GOOGLE MAPS',
-                            style: tBody(
-                              8,
-                              color: K.chinar,
-                              weight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    // Container(
+                    //   padding: EdgeInsets.symmetric(
+                    //     horizontal: Sz.f(9),
+                    //     vertical: Sz.f(6),
+                    //   ),
+                    //   decoration: BoxDecoration(
+                    //     color: K.chinar.withValues(alpha: 0.12),
+                    //     borderRadius: BorderRadius.circular(Sz.f(20)),
+                    //   ),
+                    //   child: Row(
+                    //     mainAxisSize: MainAxisSize.min,
+                    //     children: [
+                    //       // Container(
+                    //       //   width: Sz.f(7),
+                    //       //   height: Sz.f(7),
+                    //       //   decoration: const BoxDecoration(
+                    //       //     color: K.chinar,
+                    //       //     shape: BoxShape.circle,
+                    //       //   ),
+                    //       // ),
+                    //       // SizedBox(width: Sz.f(5)),
+                    //       // Text(
+                    //       //   !ready ? 'LOADING GIS' : 'GOOGLE MAPS',
+                    //       //   style: tBody(
+                    //       //     8,
+                    //       //     color: K.chinar,
+                    //       //     weight: FontWeight.w700,
+                    //       //   ),
+                    //       // ),
+                    //     ],
+                    //   ),
+                    // ),
                   ],
                 ),
                 SizedBox(height: Sz.f(5)),
@@ -924,13 +925,14 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   Widget _pinCard(Map<String, dynamic>? p) {
-    if (p == null)
+    if (p == null) {
       return Panel(
         child: Text(
           'Tap a marker, a river, a lake or a zone on the map to see details here.',
           style: tBody(10, color: K.muted),
         ),
       );
+    }
     Map<String, dynamic>? att;
     for (final a in store.list('attractions')) {
       if (str(a['pin']) == str(p['id'])) att = a;

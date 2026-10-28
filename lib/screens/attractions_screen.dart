@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../main.dart';
 import '../store.dart';
-import '../theme.dart';
 import '../ui.dart';
 import 'map_screen.dart';
 
@@ -370,7 +369,7 @@ class AttractionScreen extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: shown.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 9),
+        separatorBuilder: (_, _) => const SizedBox(width: 9),
         itemBuilder: (context, index) => Container(
           width: kiosk ? 190 : 104,
           decoration: BoxDecoration(

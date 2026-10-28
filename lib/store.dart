@@ -193,14 +193,45 @@ class Store extends ChangeNotifier {
       File('${docs.path}/content_override.json').existsSync();
 
   // ---------- media ----------
+  // MediaRef mediaRef(String? src) {
+  //   final s = src ?? '';
+  //   if (s.startsWith('local:')) {
+  //     return MediaRef(file: '${docs.path}/${s.substring(6)}');
+  //   }
+  //   if (importedDir != null) {
+  //     final f = File('$importedDir/$s');
+  //     if (f.existsSync()) return MediaRef(file: f.path);
+  //   }
+  //   return MediaRef(asset: 'assets/content/$s');
+  // }
+
   MediaRef mediaRef(String? src) {
-    final s = src ?? '';
-    if (s.startsWith('local:'))
+    final s = (src ?? '').replaceAll(r'\', '/').trim();
+
+    if (s.isEmpty) {
+      return const MediaRef(
+        asset: 'assets/content/wildlife/hangul_kashmir_stag.jpg',
+      );
+    }
+
+    if (s.startsWith('local:')) {
       return MediaRef(file: '${docs.path}/${s.substring(6)}');
+    }
+
+    // Full Flutter asset paths must not get the prefix added again.
+    if (s.startsWith('assets/')) {
+      return MediaRef(asset: s);
+    }
+
+    // Preserve imported media support.
     if (importedDir != null) {
       final f = File('$importedDir/$s');
-      if (f.existsSync()) return MediaRef(file: f.path);
+      if (f.existsSync()) {
+        return MediaRef(file: f.path);
+      }
     }
+
+    // Existing relative paths resolve under assets/content/.
     return MediaRef(asset: 'assets/content/$s');
   }
 
@@ -286,10 +317,12 @@ class Store extends ChangeNotifier {
   }
 
   void _persistAnalytics() {
-    if (events.length > 20000)
+    if (events.length > 20000) {
       analytics['events'] = events.sublist(events.length - 20000);
-    if (sessions.length > 5000)
+    }
+    if (sessions.length > 5000) {
       analytics['sessions'] = sessions.sublist(sessions.length - 5000);
+    }
     _writeJson('analytics.json', analytics);
   }
 
@@ -422,8 +455,9 @@ class Store extends ChangeNotifier {
         await out.writeAsBytes(f.content as List<int>);
         count++;
       }
-      if (count == 0)
+      if (count == 0) {
         return 'No content folder found in this zip. It must contain content/content.json.';
+      }
       await _loadContent();
       notifyListeners();
       return 'Content package imported ($count files). Content version ${base['version']}.';

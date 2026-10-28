@@ -56,7 +56,7 @@
         "Population of only a few hundred animals",
         "Rut (mating season) from September to October"
       ],
-      "image": "assets/images/wildlife/hangul_kashmir_stag.jpg"
+      "image": "wildlife/hangul_kashmir_stag.jpg"
     },
     {
       "id": "black-bear",
@@ -127,7 +127,7 @@
         "Excellent climber",
         "Usually seen alone"
       ],
-      "image": "media/art/forest-61.jpg"
+      "image": "wildlife/serow.png"
     },
     {
       "id": "marten",
@@ -141,7 +141,7 @@
         "Active by day",
         "Often hunts in pairs"
       ],
-      "image": "media/art/forest-71.jpg"
+      "image": "wildlife/marten.png"
     },
     {
       "id": "marmot",
@@ -155,7 +155,7 @@
         "Lives in family colonies",
         "Hibernates in winter"
       ],
-      "image": "media/art/meadow-81.jpg"
+      "image": "wildlife/marmot.png"
     },
     {
       "id": "monal",
@@ -169,7 +169,7 @@
         "Digs for roots and tubers",
         "Females are mottled brown"
       ],
-      "image": "wildlife/himalayan_monal.jpg"
+      "image": "wildlife/monal.jpg"
     },
     {
       "id": "koklass",
@@ -197,7 +197,7 @@
         "Summer visitor",
         "Male has an orange-red throat"
       ],
-      "image": "media/art/dawn-111.jpg"
+      "image": "wildlife/kashmir_flycatcher.jpg"
     },
     {
       "id": "lammergeier",
@@ -211,7 +211,7 @@
         "Wingspan up to about 2.8 m",
         "Feeds mainly on bone marrow"
       ],
-      "image": "media/art/snow-121.jpg"
+      "image": "wildlife/lammergeier.jpg"
     },
     {
       "id": "golden-oriole",
@@ -225,7 +225,7 @@
         "Summer visitor",
         "Fluting, whistled song"
       ],
-      "image": "media/art/dawn-131.jpg"
+      "image": "wildlife/golden_oriole.jpg"
     },
     {
       "id": "pintail",
@@ -239,7 +239,7 @@
         "Winter migrant",
         "Common at Hokersar wetland"
       ],
-      "image": "media/art/wetland-141.jpg"
+      "image": "wildlife/pintail.jpg"
     },
     {
       "id": "mallard",
@@ -253,7 +253,7 @@
         "Winter migrant",
         "Ancestor of most farm ducks"
       ],
-      "image": "media/art/wetland-151.jpg"
+      "image": "wildlife/mallard.jpg"
     },
     {
       "id": "greylag",
@@ -267,7 +267,7 @@
         "Winter migrant",
         "Flies in V-shaped flocks"
       ],
-      "image": "media/art/wetland-161.jpg"
+      "image": "wildlife/greylag.jpg"
     }
   ],
   "flora": [
