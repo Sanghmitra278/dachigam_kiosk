@@ -24,16 +24,18 @@ Map<String, dynamic>? find(String key, String id) {
 // ---------------------------------------------------------------- Home
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final Widget? heroHeader;
+
+  const HomeScreen({super.key, this.heroHeader});
 
   static const String _hero = 'assets/images/hero_banner.jpg';
 
   Widget _photo(
-      String path, {
-        double? height,
-        double radius = 14,
-        BoxFit fit = BoxFit.cover,
-      }) {
+    String path, {
+    double? height,
+    double radius = 14,
+    BoxFit fit = BoxFit.cover,
+  }) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: Image.asset(
@@ -218,407 +220,417 @@ class HomeScreen extends StatelessWidget {
         final gap = 12.0 * scale;
 
         return SingleChildScrollView(
-          padding: EdgeInsets.only(
-            top: 18 * scale,
-            left: 8 * scale,
-            right: 8 * scale,
-            bottom: 28 * scale,
-          ),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: contentWidth),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // HERO PHOTOGRAPH
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(22 * scale),
-                    child: SizedBox(
-                      // Keep the hero cinematic on kiosks, but compact on phones/AVD.
-                      height: kiosk ? 410 * scale : 270 * scale,
-                      width: double.infinity,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          Image.asset(
-                            _hero,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, _, _) => Container(color: K.ink2),
-                          ),
-                          const DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                stops: [0.0, 0.35, 1.0],
-                                colors: [
-                                  Color(0x2208140F),
-                                  Color(0x3308140F),
-                                  Color(0xF008140F),
-                                ],
-                              ),
-                            ),
-                          ),
-                          Positioned(
-                            left: (kiosk ? 32 : 16) * scale,
-                            right: (kiosk ? 32 : 16) * scale,
-                            bottom: (kiosk ? 26 : 16) * scale,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'WELCOME TO DACHIGAM',
-                                  style: tEyebrow().copyWith(
-                                    color: K.chinar2,
-                                    letterSpacing: 1.5,
-                                    fontSize: kiosk ? 18 * scale : 9.5 * scale,
-                                  ),
-                                ),
-                                SizedBox(height: (kiosk ? 8 : 4) * scale),
-                                Text(
-                                  'Dachigam National Park',
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: tDisplay(
-                                    kiosk ? 38 * scale : 23 * scale,
-                                  ).copyWith(color: K.text, height: 1.05),
-                                ),
-                                SizedBox(height: 4 * scale),
-                                Text(
-                                  'Home of the Hangul, the Kashmir stag',
-                                  style: tBody(
-                                    kiosk ? 17 * scale : 11.5 * scale,
-                                    color: K.text,
-                                  ),
-                                ),
-                                SizedBox(height: (kiosk ? 16 : 10) * scale),
-                                // Compact responsive actions for phone/AVD; flexible
-                                // buttons stay side-by-side whenever they fit.
-                                LayoutBuilder(
-                                  builder: (context, heroActions) {
-                                    final compactRow =
-                                        !kiosk && heroActions.maxWidth >= 270;
-                                    final buttonStyle = FilledButton.styleFrom(
-                                      backgroundColor: K.chinar,
-                                      foregroundColor: K.onChinar,
-                                      minimumSize: Size(
-                                        0,
-                                        kiosk ? 50 * scale : 34 * scale,
-                                      ),
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: kiosk ? 18 * scale : 8 * scale,
-                                        vertical: kiosk ? 14 * scale : 7 * scale,
-                                      ),
-                                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                      visualDensity: VisualDensity.compact,
-                                    );
-
-                                    final filmButton = FilledButton.icon(
-                                      onPressed: () => go(
-                                        const IntroVideoScreen(),
-                                        'intro-video',
-                                        'intro-video',
-                                      ),
-                                      style: buttonStyle,
-                                      icon: Icon(
-                                        Icons.play_circle_outline,
-                                        size: kiosk ? 22 * scale : 14 * scale,
-                                      ),
-                                      label: Text(
-                                        'Watch Introduction Film',
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: tBody(
-                                          kiosk ? 13 * scale : 9.5 * scale,
-                                          color: K.onChinar,
-                                          weight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    );
-
-                                    final guideButton = FilledButton.icon(
-                                      onPressed: () => go(
-                                        const VisitorGuideScreen(),
-                                        'visitor-guide',
-                                        'visitor-guide',
-                                      ),
-                                      style: buttonStyle,
-                                      icon: Icon(
-                                        Icons.menu_book_outlined,
-                                        size: kiosk ? 22 * scale : 14 * scale,
-                                      ),
-                                      label: Text(
-                                        'Read Visitor Guide',
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: tBody(
-                                          kiosk ? 13 * scale : 9.5 * scale,
-                                          color: K.onChinar,
-                                          weight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    );
-
-                                    if (kiosk) {
-                                      return Wrap(
-                                        spacing: 10 * scale,
-                                        runSpacing: 8 * scale,
-                                        children: [filmButton, guideButton],
-                                      );
-                                    }
-                                    if (compactRow) {
-                                      return Row(
-                                        children: [
-                                          Expanded(child: filmButton),
-                                          SizedBox(width: 7 * scale),
-                                          Expanded(child: guideButton),
-                                        ],
-                                      );
-                                    }
-                                    return Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        filmButton,
-                                        SizedBox(height: 7 * scale),
-                                        guideButton,
-                                      ],
-                                    );
-                                  },
-                                )
-                              ],
-                            ),
-                          ),
-                        ],
+          padding: EdgeInsets.only(bottom: 28 * scale),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // HERO PHOTOGRAPH
+              SizedBox(
+                // Keep the hero cinematic on kiosks, but compact on phones/AVD.
+                height:
+                    (kiosk ? 410 * scale : 270 * scale) +
+                    (heroHeader == null ? 0 : (kiosk ? 105 : 78) * scale),
+                width: double.infinity,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      _hero,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => Container(color: K.ink2),
+                    ),
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: [0.0, 0.35, 1.0],
+                          colors: [
+                            Color(0xA008140F),
+                            Color(0x3308140F),
+                            Color(0xF008140F),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-
-                  SizedBox(height: 26 * scale),
-
-                  _sectionTitle(
-                    '    At a glance',
-                    '  Discover Dachigam',
-                    scale,
-                  ),
-                  SizedBox(height: 6 * scale),
-                  Text(
-                    '   A few facts before you begin exploring.',
-                    style: tBody(13 * scale, color: K.muted),
-                  ),
-                  SizedBox(height: 16 * scale),
-
-                  // FACT IMAGE CARDS
-                  LayoutBuilder(
-                    builder: (context, box) {
-                      final columns = box.maxWidth >= 1100
-                          ? 4
-                          : box.maxWidth >= 600
-                          ? 4
-                          : 2;
-                      final cardWidth =
-                          (box.maxWidth - gap * (columns - 1)) / columns;
-
-                      return Wrap(
-                        spacing: gap,
-                        runSpacing: gap,
-                        children: [
-                          SizedBox(
-                            width: cardWidth,
-                            child: _factCard(
-                              image: 'area.jpg',
-                              icon: Icons.landscape,
-                              label: 'Area',
-                              value: '141 km²',
-                              scale: scale,
-                            ),
-                          ),
-                          SizedBox(
-                            width: cardWidth,
-                            child: _factCard(
-                              image: 'altitude.jpg',
-                              icon: Icons.terrain,
-                              label: 'Altitude',
-                              value: '1,600–4,300 m',
-                              scale: scale,
-                            ),
-                          ),
-                          SizedBox(
-                            width: cardWidth,
-                            child: _factCard(
-                              image: 'since.jpg',
-                              icon: Icons.forest,
-                              label: 'National park since',
-                              value: '1981',
-                              scale: scale,
-                            ),
-                          ),
-                          SizedBox(
-                            width: cardWidth,
-                            child: _factCard(
-                              image: 'srinagar.jpg',
-                              icon: Icons.near_me,
-                              label: 'From Srinagar',
-                              value: 'About 22 km',
-                              scale: scale,
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-
-                  SizedBox(height: 20 * scale),
-
-                  // HANGUL DID-YOU-KNOW BANNER
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(16 * scale),
-                    child: Container(
-                      color: K.ink1,
-                      child: kiosk
-                          ? Row(
-                        children: [
-                          Expanded(
-                            flex: 5,
-                            child: _photo(
-                              'assets/images/did_you_know.jpg',
-                              height: 170 * scale,
-                              radius: 0,
-                            ),
-                          ),
-                          Expanded(
-                            flex: 6,
-                            child: Padding(
-                              padding: EdgeInsets.all(22 * scale),
-                              child: Column(
-                                crossAxisAlignment:
-                                CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'DID YOU KNOW?',
-                                    style: tEyebrow().copyWith(
-                                      color: K.chinar2,
-                                    ),
-                                  ),
-                                  SizedBox(height: 10 * scale),
-                                  Text(
-                                    'Hangul stags shed their antlers every spring and grow a new set by autumn.',
-                                    style: tBody(16 * scale),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      )
-                          : Column(
+                    if (heroHeader != null)
+                      Positioned(top: 0, left: 0, right: 0, child: heroHeader!),
+                    Positioned(
+                      left: (kiosk ? 32 : 16) * scale,
+                      right: (kiosk ? 32 : 16) * scale,
+                      bottom: (kiosk ? 26 : 16) * scale,
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _photo(
-                            'assets/images/did_you_know.jpg',
-                            height: 150 * scale,
-                            radius: 0,
+                          Text(
+                            'WELCOME TO DACHIGAM',
+                            style: tEyebrow().copyWith(
+                              color: K.chinar2,
+                              letterSpacing: 1.5,
+                              fontSize: kiosk ? 18 * scale : 9.5 * scale,
+                            ),
                           ),
-                          Padding(
-                            padding: EdgeInsets.all(15 * scale),
-                            child: Column(
-                              crossAxisAlignment:
-                              CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'DID YOU KNOW?',
-                                  style: tEyebrow().copyWith(
-                                    color: K.chinar2,
+                          SizedBox(height: (kiosk ? 8 : 4) * scale),
+                          Text(
+                            'Dachigam National Park',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: tDisplay(kiosk ? 38 * scale : 23 * scale)
+                                .copyWith(color: K.text, height: 1.05),
+                          ),
+                          SizedBox(height: 4 * scale),
+                          Text(
+                            'Home of the Hangul, the Kashmir stag',
+                            style: tBody(
+                              kiosk ? 17 * scale : 11.5 * scale,
+                              color: K.text,
+                            ),
+                          ),
+                          SizedBox(height: (kiosk ? 16 : 10) * scale),
+                          // Compact responsive actions for phone/AVD; flexible
+                          // buttons stay side-by-side whenever they fit.
+                          LayoutBuilder(
+                            builder: (context, heroActions) {
+                              final compactRow =
+                                  !kiosk && heroActions.maxWidth >= 270;
+                              final buttonStyle = FilledButton.styleFrom(
+                                backgroundColor: K.chinar,
+                                foregroundColor: K.onChinar,
+                                minimumSize: Size(
+                                  0,
+                                  kiosk ? 50 * scale : 34 * scale,
+                                ),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: kiosk ? 18 * scale : 8 * scale,
+                                  vertical: kiosk ? 14 * scale : 7 * scale,
+                                ),
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                visualDensity: VisualDensity.compact,
+                              );
+
+                              final filmButton = FilledButton.icon(
+                                onPressed: () => go(
+                                  const IntroVideoScreen(),
+                                  'intro-video',
+                                  'intro-video',
+                                ),
+                                style: buttonStyle,
+                                icon: Icon(
+                                  Icons.play_circle_outline,
+                                  size: kiosk ? 22 * scale : 14 * scale,
+                                ),
+                                label: Text(
+                                  'Watch Introduction Film',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: tBody(
+                                    kiosk ? 13 * scale : 9.5 * scale,
+                                    color: K.onChinar,
+                                    weight: FontWeight.w600,
                                   ),
                                 ),
-                                SizedBox(height: 6 * scale),
-                                Text(
-                                  'Hangul stags shed their antlers every spring and grow a new set by autumn.',
-                                  style: tBody(13 * scale),
+                              );
+
+                              final guideButton = FilledButton.icon(
+                                onPressed: () => go(
+                                  const VisitorGuideScreen(),
+                                  'visitor-guide',
+                                  'visitor-guide',
                                 ),
-                              ],
-                            ),
+                                style: buttonStyle,
+                                icon: Icon(
+                                  Icons.menu_book_outlined,
+                                  size: kiosk ? 22 * scale : 14 * scale,
+                                ),
+                                label: Text(
+                                  'Read Visitor Guide',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: tBody(
+                                    kiosk ? 13 * scale : 9.5 * scale,
+                                    color: K.onChinar,
+                                    weight: FontWeight.w600,
+                                  ),
+                                ),
+                              );
+
+                              if (kiosk) {
+                                return Wrap(
+                                  spacing: 10 * scale,
+                                  runSpacing: 8 * scale,
+                                  children: [filmButton, guideButton],
+                                );
+                              }
+                              if (compactRow) {
+                                return Row(
+                                  children: [
+                                    Expanded(child: filmButton),
+                                    SizedBox(width: 7 * scale),
+                                    Expanded(child: guideButton),
+                                  ],
+                                );
+                              }
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  filmButton,
+                                  SizedBox(height: 7 * scale),
+                                  guideButton,
+                                ],
+                              );
+                            },
                           ),
                         ],
                       ),
                     ),
-                  ),
-
-                  SizedBox(height: 28 * scale),
-
-                  _sectionTitle(
-                    '    Explore',
-                    '  Nature, wildlife & heritage',
-                    scale,
-                  ),
-                  SizedBox(height: 16 * scale),
-
-                  // FEATURE PHOTOS
-                  LayoutBuilder(
-                    builder: (context, box) {
-                      final columns = box.maxWidth >= 1100 ? featureColumns : 2;
-                      final cardWidth =
-                          (box.maxWidth - gap * (columns - 1)) / columns;
-
-                      return Wrap(
-                        spacing: gap,
-                        runSpacing: gap,
-                        children: [
-                          SizedBox(
-                            width: cardWidth,
-                            child: _featureCard(
-                              image: 'wildlife.jpg',
-                              title: 'Wildlife',
-                              description:
-                              'Meet the park’s remarkable species.',
-                              scale: scale,
-                              onTap: () =>
-                                  go(const WildlifeScreen(), 'wildlife'),
-                            ),
-                          ),
-                          SizedBox(
-                            width: cardWidth,
-                            child: _featureCard(
-                              image: 'flora.jpg',
-                              title: 'Flora',
-                              description: 'Discover Kashmir’s plant life.',
-                              scale: scale,
-                              onTap: () => go(const AboutScreen(), 'about'),
-                            ),
-                          ),
-                          SizedBox(
-                            width: cardWidth,
-                            child: _featureCard(
-                              image: 'maps.jpg',
-                              title: 'Explore the landscape',
-                              description: 'Find your way around the park.',
-                              scale: scale,
-                              onTap: () => go(const MapScreen(), 'maps'),
-                            ),
-                          ),
-                          SizedBox(
-                            width: cardWidth,
-                            child: Hero(
-                              tag: 'about',
-                              child: _featureCard(
-                                image: 'heritage.jpg',
-                                title: 'Heritage',
-                                description: 'Explore the park’s natural story.',
-                                scale: scale,
-                                onTap: () => go(
-                                  AttractionScreen(id: 'main-gate'),
-                                  'about',
-                                ),
-                              ),
-                            ),
-                          ),
-
-                        ],
-                      );
-                    },
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
+              Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: contentWidth),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: horizontalPadding,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 26 * scale),
+
+                        _sectionTitle(
+                          '    At a glance',
+                          '  Discover Dachigam',
+                          scale,
+                        ),
+                        SizedBox(height: 6 * scale),
+                        Text(
+                          '   A few facts before you begin exploring.',
+                          style: tBody(13 * scale, color: K.muted),
+                        ),
+                        SizedBox(height: 16 * scale),
+
+                        // FACT IMAGE CARDS
+                        LayoutBuilder(
+                          builder: (context, box) {
+                            final columns = box.maxWidth >= 1100
+                                ? 4
+                                : box.maxWidth >= 600
+                                ? 4
+                                : 2;
+                            final cardWidth =
+                                (box.maxWidth - gap * (columns - 1)) / columns;
+
+                            return Wrap(
+                              spacing: gap,
+                              runSpacing: gap,
+                              children: [
+                                SizedBox(
+                                  width: cardWidth,
+                                  child: _factCard(
+                                    image: 'area.jpg',
+                                    icon: Icons.landscape,
+                                    label: 'Area',
+                                    value: '141 km²',
+                                    scale: scale,
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: cardWidth,
+                                  child: _factCard(
+                                    image: 'altitude.jpg',
+                                    icon: Icons.terrain,
+                                    label: 'Altitude',
+                                    value: '1,600–4,300 m',
+                                    scale: scale,
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: cardWidth,
+                                  child: _factCard(
+                                    image: 'since.jpg',
+                                    icon: Icons.forest,
+                                    label: 'National park since',
+                                    value: '1981',
+                                    scale: scale,
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: cardWidth,
+                                  child: _factCard(
+                                    image: 'srinagar.jpg',
+                                    icon: Icons.near_me,
+                                    label: 'From Srinagar',
+                                    value: 'About 22 km',
+                                    scale: scale,
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+
+                        SizedBox(height: 20 * scale),
+
+                        // HANGUL DID-YOU-KNOW BANNER
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(16 * scale),
+                          child: Container(
+                            color: K.ink1,
+                            child: kiosk
+                                ? Row(
+                                    children: [
+                                      Expanded(
+                                        flex: 5,
+                                        child: _photo(
+                                          'assets/images/did_you_know.jpg',
+                                          height: 170 * scale,
+                                          radius: 0,
+                                        ),
+                                      ),
+                                      Expanded(
+                                        flex: 6,
+                                        child: Padding(
+                                          padding: EdgeInsets.all(22 * scale),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                'DID YOU KNOW?',
+                                                style: tEyebrow().copyWith(
+                                                  color: K.chinar2,
+                                                ),
+                                              ),
+                                              SizedBox(height: 10 * scale),
+                                              Text(
+                                                'Hangul stags shed their antlers every spring and grow a new set by autumn.',
+                                                style: tBody(16 * scale),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  )
+                                : Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      _photo(
+                                        'assets/images/did_you_know.jpg',
+                                        height: 150 * scale,
+                                        radius: 0,
+                                      ),
+                                      Padding(
+                                        padding: EdgeInsets.all(15 * scale),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'DID YOU KNOW?',
+                                              style: tEyebrow().copyWith(
+                                                color: K.chinar2,
+                                              ),
+                                            ),
+                                            SizedBox(height: 6 * scale),
+                                            Text(
+                                              'Hangul stags shed their antlers every spring and grow a new set by autumn.',
+                                              style: tBody(13 * scale),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                          ),
+                        ),
+
+                        SizedBox(height: 28 * scale),
+
+                        _sectionTitle(
+                          '    Explore',
+                          '  Nature, wildlife & heritage',
+                          scale,
+                        ),
+                        SizedBox(height: 16 * scale),
+
+                        // FEATURE PHOTOS
+                        LayoutBuilder(
+                          builder: (context, box) {
+                            final columns = box.maxWidth >= 1100
+                                ? featureColumns
+                                : 2;
+                            final cardWidth =
+                                (box.maxWidth - gap * (columns - 1)) / columns;
+
+                            return Wrap(
+                              spacing: gap,
+                              runSpacing: gap,
+                              children: [
+                                SizedBox(
+                                  width: cardWidth,
+                                  child: _featureCard(
+                                    image: 'wildlife.jpg',
+                                    title: 'Wildlife',
+                                    description:
+                                        'Meet the park’s remarkable species.',
+                                    scale: scale,
+                                    onTap: () =>
+                                        go(const WildlifeScreen(), 'wildlife'),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: cardWidth,
+                                  child: _featureCard(
+                                    image: 'flora.jpg',
+                                    title: 'Flora',
+                                    description:
+                                        'Discover Kashmir’s plant life.',
+                                    scale: scale,
+                                    onTap: () =>
+                                        go(const AboutScreen(), 'about'),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: cardWidth,
+                                  child: _featureCard(
+                                    image: 'maps.jpg',
+                                    title: 'Explore the landscape',
+                                    description:
+                                        'Find your way around the park.',
+                                    scale: scale,
+                                    onTap: () => go(const MapScreen(), 'maps'),
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: cardWidth,
+                                  child: Hero(
+                                    tag: 'about',
+                                    child: _featureCard(
+                                      image: 'heritage.jpg',
+                                      title: 'Heritage',
+                                      description:
+                                          'Explore the park’s natural story.',
+                                      scale: scale,
+                                      onTap: () => go(
+                                        AttractionScreen(id: 'main-gate'),
+                                        'about',
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         );
       },
@@ -647,12 +659,9 @@ class FloraScreen extends StatelessWidget {
               sub: str(f['sci']),
               status: str(f['status']),
               heroTag: 'flora-${str(f['id'])}',
-              onTap: () => go(
-                PlantScreen(id: str(f['id'])),
-                'flora',
-                str(f['id']),
-              ),
-            )
+              onTap: () =>
+                  go(PlantScreen(id: str(f['id'])), 'flora', str(f['id'])),
+            ),
         ]),
         sampleNotice(),
       ],
@@ -690,7 +699,6 @@ class AttractionsScreen extends StatelessWidget {
   }
 }
 
-
 // ---------------------------------------------------------------- Gallery
 class GalleryScreen extends StatefulWidget {
   final String tab;
@@ -723,114 +731,114 @@ class _GalleryScreenState extends State<GalleryScreen> {
           photos.isEmpty
               ? const _Empty('No photos yet.')
               : Grid2([
-            for (var i = 0; i < photos.length; i++)
-              GestureDetector(
-                onTap: () {
-                  store.track('item', 'gallery', str(photos[i]['id']));
-                  openFull(PhotoViewer(start: i));
-                },
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(Sz.f(8)),
-                  child: Stack(
-                    children: [
-                      MediaImage(str(photos[i]['src']), aspect: 4 / 5),
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        child: Container(
-                          padding: EdgeInsets.fromLTRB(
-                            Sz.f(7),
-                            Sz.f(16),
-                            Sz.f(7),
-                            Sz.f(6),
-                          ),
-                          decoration: const BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Color(0x0008140F),
-                                Color(0xE608140F),
-                              ],
+                  for (var i = 0; i < photos.length; i++)
+                    GestureDetector(
+                      onTap: () {
+                        store.track('item', 'gallery', str(photos[i]['id']));
+                        openFull(PhotoViewer(start: i));
+                      },
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(Sz.f(8)),
+                        child: Stack(
+                          children: [
+                            MediaImage(str(photos[i]['src']), aspect: 4 / 5),
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                              child: Container(
+                                padding: EdgeInsets.fromLTRB(
+                                  Sz.f(7),
+                                  Sz.f(16),
+                                  Sz.f(7),
+                                  Sz.f(6),
+                                ),
+                                decoration: const BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Color(0x0008140F),
+                                      Color(0xE608140F),
+                                    ],
+                                  ),
+                                ),
+                                child: Text(
+                                  str(photos[i]['title']),
+                                  style: tBody(9, weight: FontWeight.w500),
+                                ),
+                              ),
                             ),
-                          ),
-                          child: Text(
-                            str(photos[i]['title']),
-                            style: tBody(9, weight: FontWeight.w500),
-                          ),
+                          ],
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              ),
-          ])
+                    ),
+                ])
         else
           videos.isEmpty
               ? const _Empty('No videos yet.')
               : Grid2([
-            for (final v in videos)
-              Material(
-                color: K.ink1,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(Sz.f(9)),
-                  side: const BorderSide(color: K.line),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: () {
-                    store.track('item', 'gallery', str(v['id']));
-                    openFull(VideoPage(video: v));
-                  },
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          MediaImage(
-                            str(v['poster']).isEmpty
-                                ? 'media/art/dusk-500.jpg'
-                                : str(v['poster']),
-                            aspect: 16 / 9,
-                          ),
-                          Container(
-                            width: Sz.f(40),
-                            height: Sz.f(40),
-                            decoration: BoxDecoration(
-                              color: K.ink0.withValues(alpha: 0.7),
-                              shape: BoxShape.circle,
-                              border: Border.all(color: K.text, width: 2),
-                            ),
-                            child: Icon(
-                              Icons.play_arrow,
-                              color: K.text,
-                              size: Sz.f(24),
-                            ),
-                          ),
-                        ],
+                  for (final v in videos)
+                    Material(
+                      color: K.ink1,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(Sz.f(9)),
+                        side: const BorderSide(color: K.line),
                       ),
-                      Padding(
-                        padding: EdgeInsets.all(Sz.f(8)),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: () {
+                          store.track('item', 'gallery', str(v['id']));
+                          openFull(VideoPage(video: v));
+                        },
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Pill(
-                              str(v['kind']).isEmpty
-                                  ? 'Video'
-                                  : str(v['kind']),
+                            Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                MediaImage(
+                                  str(v['poster']).isEmpty
+                                      ? 'media/art/dusk-500.jpg'
+                                      : str(v['poster']),
+                                  aspect: 16 / 9,
+                                ),
+                                Container(
+                                  width: Sz.f(40),
+                                  height: Sz.f(40),
+                                  decoration: BoxDecoration(
+                                    color: K.ink0.withValues(alpha: 0.7),
+                                    shape: BoxShape.circle,
+                                    border: Border.all(color: K.text, width: 2),
+                                  ),
+                                  child: Icon(
+                                    Icons.play_arrow,
+                                    color: K.text,
+                                    size: Sz.f(24),
+                                  ),
+                                ),
+                              ],
                             ),
-                            SizedBox(height: Sz.f(4)),
-                            Text(str(v['title']), style: tDisplay(12)),
+                            Padding(
+                              padding: EdgeInsets.all(Sz.f(8)),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Pill(
+                                    str(v['kind']).isEmpty
+                                        ? 'Video'
+                                        : str(v['kind']),
+                                  ),
+                                  SizedBox(height: Sz.f(4)),
+                                  Text(str(v['title']), style: tDisplay(12)),
+                                ],
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              ),
-          ]),
+                    ),
+                ]),
       ],
     );
   }
@@ -938,19 +946,19 @@ class _GuideScreenState extends State<GuideScreen> {
       body = docs.isEmpty
           ? const _Empty('No documents yet.')
           : Column(
-        children: gap([
-          for (final d in docs)
-            ListRow(
-              icon: Icons.picture_as_pdf_outlined,
-              title: str(d['title']),
-              sub: 'PDF document. Tap to open.',
-              onTap: () {
-                store.track('item', 'guide', str(d['id']));
-                openFull(PdfPage(doc: d));
-              },
-            ),
-        ], Sz.f(6)),
-      );
+              children: gap([
+                for (final d in docs)
+                  ListRow(
+                    icon: Icons.picture_as_pdf_outlined,
+                    title: str(d['title']),
+                    sub: 'PDF document. Tap to open.',
+                    onTap: () {
+                      store.track('item', 'guide', str(d['id']));
+                      openFull(PdfPage(doc: d));
+                    },
+                  ),
+              ], Sz.f(6)),
+            );
     }
     return PageList(
       children: [
@@ -1006,10 +1014,10 @@ class EmergencyScreen extends StatelessWidget {
                         style: numeric
                             ? tDisplay(24, color: K.alert)
                             : tBody(
-                          9.5,
-                          color: K.gold,
-                          weight: FontWeight.w700,
-                        ),
+                                9.5,
+                                color: K.gold,
+                                weight: FontWeight.w700,
+                              ),
                       ),
                     ),
                     SizedBox(width: Sz.f(8)),

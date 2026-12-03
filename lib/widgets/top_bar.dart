@@ -12,8 +12,9 @@ import '../ui.dart';
 
 class TopBar extends StatefulWidget {
   final VoidCallback onAdmin;
+  final bool transparent;
 
-  const TopBar({super.key, required this.onAdmin});
+  const TopBar({super.key, required this.onAdmin, this.transparent = false});
 
   @override
   State<TopBar> createState() => _TopBarState();
@@ -26,8 +27,18 @@ class _TopBarState extends State<TopBar> {
 
   static const _days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   static const _months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
 
   static const _background = Color(0xFF0B1D15);
@@ -87,27 +98,29 @@ class _TopBarState extends State<TopBar> {
 
     return Container(
       width: double.infinity,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF10281D),
-            Color(0xFF0B1D15),
-            Color(0xFF081810),
-          ],
-        ),
-        border: Border(
-          bottom: BorderSide(color: Color(0xFF31513D), width: 1.1),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Color(0x22000000),
-            blurRadius: 10,
-            offset: Offset(0, 3),
-          ),
-        ],
-      ),
+      decoration: widget.transparent
+          ? const BoxDecoration(color: Colors.transparent)
+          : const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Color(0xFF10281D),
+                  Color(0xFF0B1D15),
+                  Color(0xFF081810),
+                ],
+              ),
+              border: Border(
+                bottom: BorderSide(color: Color(0xFF31513D), width: 1.1),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: Color(0x22000000),
+                  blurRadius: 10,
+                  offset: Offset(0, 3),
+                ),
+              ],
+            ),
       child: SafeArea(
         bottom: false,
         child: Padding(
@@ -126,8 +139,20 @@ class _TopBarState extends State<TopBar> {
                 onTapCancel: _up,
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
-                  width: (kiosk ? 56 : compact ? 40 : 44) * scale,
-                  height: (kiosk ? 56 : compact ? 40 : 44) * scale,
+                  width:
+                      (kiosk
+                          ? 56
+                          : compact
+                          ? 40
+                          : 44) *
+                      scale,
+                  height:
+                      (kiosk
+                          ? 56
+                          : compact
+                          ? 40
+                          : 44) *
+                      scale,
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
                       begin: Alignment.topLeft,
@@ -170,7 +195,13 @@ class _TopBarState extends State<TopBar> {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         color: _cream,
-                        fontSize: (kiosk ? 18 : compact ? 11.5 : 14) * scale,
+                        fontSize:
+                            (kiosk
+                                ? 18
+                                : compact
+                                ? 11.5
+                                : 14) *
+                            scale,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.1,
                         height: 1.15,
@@ -197,7 +228,13 @@ class _TopBarState extends State<TopBar> {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               color: _muted,
-                              fontSize: (kiosk ? 10 : compact ? 6.5 : 7.6) * scale,
+                              fontSize:
+                                  (kiosk
+                                      ? 10
+                                      : compact
+                                      ? 6.5
+                                      : 7.6) *
+                                  scale,
                               fontWeight: FontWeight.w700,
                               letterSpacing: compact ? 0.2 : 0.35,
                               height: 1.1,
@@ -219,7 +256,7 @@ class _TopBarState extends State<TopBar> {
                   vertical: (kiosk ? 10 : 7) * scale,
                 ),
                 decoration: BoxDecoration(
-                  color: _panel,
+                  color: widget.transparent ? const Color(0x9910271C) : _panel,
                   borderRadius: BorderRadius.circular(12 * scale),
                   border: Border.all(color: const Color(0xFF365844), width: 1),
                   boxShadow: [
@@ -239,7 +276,13 @@ class _TopBarState extends State<TopBar> {
                       maxLines: 1,
                       style: TextStyle(
                         color: _cream,
-                        fontSize: (kiosk ? 14 : compact ? 8.5 : 10.5) * scale,
+                        fontSize:
+                            (kiosk
+                                ? 14
+                                : compact
+                                ? 8.5
+                                : 10.5) *
+                            scale,
                         fontWeight: FontWeight.w700,
                         height: 1.1,
                       ),
@@ -250,7 +293,13 @@ class _TopBarState extends State<TopBar> {
                       maxLines: 1,
                       style: TextStyle(
                         color: _muted,
-                        fontSize: (kiosk ? 10 : compact ? 6 : 7.2) * scale,
+                        fontSize:
+                            (kiosk
+                                ? 10
+                                : compact
+                                ? 6
+                                : 7.2) *
+                            scale,
                         height: 1.1,
                       ),
                     ),

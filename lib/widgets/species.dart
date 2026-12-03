@@ -41,6 +41,7 @@ class _SpeciesScreenState extends State<SpeciesScreen> {
     final image = str(s['image']);
     final sci = str(s['sci']);
     final group = str(s['group']);
+
     final status = str(s['status']);
     final about = str(s['about']);
     final where = str(s['where']);

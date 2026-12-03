@@ -44,6 +44,7 @@ dependencies:
   archive: ^4.5.2
   google_maps_flutter: ^2.19.0
   pdfrx: ^2.10.1
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -78,6 +79,8 @@ flutter:
     - assets/content/media/documents/
     - assets/content/media/video/
     - assets/content/wildlife/
+    - assets/content/birds/sounds/
+    - assets/content/birds/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
