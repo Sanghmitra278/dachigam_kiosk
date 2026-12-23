@@ -57,6 +57,18 @@ flowchart TD
 - Multimedia integration for interactive experiences.
 - User-friendly navigation and accessibility-focused design.
 
+## Project Status
+
+**Active Development — Pre-production**
+
+The application is currently undergoing feature
+refinement, UI optimization and testing in preparation
+for its final production deployment.
+
+Core visitor interfaces and interactive modules
+have been developed, with production readiness
+activities currently in progress.
+
 ## Developer
 
 Sanghmitra Maheshwari
