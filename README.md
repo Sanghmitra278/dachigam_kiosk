@@ -1,17 +1,64 @@
-# dachigam_kiosk
+# Dachigam National Park Explorer
 
-A new Flutter project.
+### Interactive Digital Visitor Kiosk
 
-## Getting Started
+## Overview
 
-This project is a starting point for a Flutter application.
+A Flutter-based interactive visitor information
+system designed for a 65-inch digital kiosk at
+Dachigam National Park.
 
-A few resources to get you started if this is your first Flutter project:
+The application provides an engaging interface
+for exploring wildlife, flora, heritage, park
+information and interactive bird-call experiences.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Key Features
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Responsive large-screen user interface
+- Interactive park information and exploration
+- Wildlife and flora information modules
+- Dedicated bird-call experience with audio playback
+- Adaptive navigation and visitor shell
+- Automatic idle-mode screensaver
+- Interactive visitor feedback interface
+- Screen wake management using WakelockPlus
+- Android and Flutter Web support
+
+## Application Flow
+
+```mermaid
+flowchart TD
+    A[Splash Screen] --> B[Visitor Shell]
+    B --> C[Home Dashboard]
+    C --> D[Wildlife and Flora]
+    C --> E[Bird Call Experience]
+    C --> F[Maps and Heritage]
+    B --> G[Visitor Feedback]
+    B --> H[Idle Screensaver]
+    H --> B
+```
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Flutter | Cross-platform application development |
+| Dart | Application programming |
+| Flutter Web | Browser-based kiosk interface |
+| Android | Device-based application support |
+| WakelockPlus | Screen wake management |
+| Audio Integration | Interactive bird-call playback |
+
+## Engineering Highlights
+
+- Responsive layouts optimized for large displays.
+- Modular and reusable Flutter UI components.
+- Idle-time detection and screensaver management.
+- Multimedia integration for interactive experiences.
+- User-friendly navigation and accessibility-focused design.
+
+## Developer
+
+Sanghmitra Maheshwari
+
+Flutter Developer and Project Scientist
