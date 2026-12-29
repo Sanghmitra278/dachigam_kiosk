@@ -10,6 +10,8 @@ import '../widgets/about_screen.dart';
 import '../widgets/info_card.dart';
 import '../widgets/wildlife.dart';
 import 'attractions_screen.dart';
+import 'bird_call_experience_card.dart';
+import 'bird_call_screen.dart';
 import 'intro_video_screen.dart';
 import 'map_screen.dart';
 import 'media_pages.dart';
@@ -384,6 +386,23 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                   ],
+                ),
+              ),
+              Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: contentWidth),
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      horizontalPadding, 16 * scale,
+                      horizontalPadding, 0,
+                    ),
+                    child: BirdCallExperienceCard(
+                      onTap: () {
+                        store.track('view', 'bird-calls');
+                        openFull(const BirdCallScreen());
+                      },
+                    ),
+                  ),
                 ),
               ),
               Center(
