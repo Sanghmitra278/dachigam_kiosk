@@ -9,7 +9,7 @@ import 'package:dachigam_kiosk/widgets/dock.dart';
 import 'package:dachigam_kiosk/widgets/floating_feedback_button.dart';
 import 'package:dachigam_kiosk/widgets/screen_saver.dart';
 import 'package:dachigam_kiosk/widgets/top_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'main.dart';
 

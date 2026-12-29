@@ -1,5 +1,5 @@
 import 'package:dachigam_kiosk/screens/visitor.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../store.dart';
 import '../theme.dart';

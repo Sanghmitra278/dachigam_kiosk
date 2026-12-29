@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BirdCallExperienceCard extends StatefulWidget {
   const BirdCallExperienceCard({super.key, required this.onTap,
@@ -46,7 +46,7 @@ class _BirdCallExperienceCardState extends State<BirdCallExperienceCard>
       final photoWidth = width * (wide ? .36 : .32);
       final photo = Stack(fit: StackFit.expand, children: [
         Image.asset(widget.imagePath, fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => const ColoredBox(
+          errorBuilder: (_, _, _) => const ColoredBox(
             color: Color(0xFF244E39),
             child: Center(child: Icon(Icons.eco_outlined, color: gold, size: 48)),
           )),

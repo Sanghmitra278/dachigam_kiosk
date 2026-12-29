@@ -2,10 +2,9 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../store.dart';
-import '../ui.dart';
 
 class BirdInfo {
   final String name;
@@ -721,7 +720,7 @@ class _BirdGalleryBackground extends StatelessWidget {
                 fit: BoxFit.cover,
                 alignment: Alignment.topCenter,
                 excludeFromSemantics: true,
-                errorBuilder: (_, __, ___) => const DecoratedBox(
+                errorBuilder: (_, _, _) => const DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: RadialGradient(
                       center: Alignment.topRight,
