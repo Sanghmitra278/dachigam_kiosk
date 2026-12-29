@@ -11,6 +11,7 @@ import 'package:dachigam_kiosk/widgets/screen_saver.dart';
 import 'package:dachigam_kiosk/widgets/top_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/idle_policy.dart';
 import 'main.dart';
 
 // ----------------------------------------------------------
@@ -91,26 +92,54 @@ class _ShellState extends State<Shell> {
   void _check() {
     if (!mounted) return;
 
-    final idle = DateTime.now().millisecondsSinceEpoch - store.lastActivity;
+    final idle = DateTime.now().millisecondsSinceEpoch -
+        store.lastActivity;
 
-    // Automatically exit admin mode after inactivity.
-    if (store.adminOpen && idle > 5 * 60 * 1000) {
-      goHome();
-      return;
-    }
+    final action = IdlePolicy.evaluate(
+      idleMs: idle,
+      idleSeconds: store.idleSeconds,
+      adminOpen: store.adminOpen,
+      videoPlaying: store.videoPlaying,
+      screensaverActive: _ss,
+    );
 
-    // Start screensaver when the kiosk is idle.
-    if (!_ss &&
-        !store.adminOpen &&
-        !store.videoPlaying &&
-        idle > store.idleSeconds * 1000) {
-      store.endSession();
+    switch (action) {
+      case IdleAction.exitAdmin:
+        goHome();
+        return;
 
-      goHome();
+      case IdleAction.startScreensaver:
+        startScreensaver();
+        return;
 
-      setState(() => _ss = true);
+      case IdleAction.none:
+        return;
     }
   }
+
+  // void _check() {
+  //   if (!mounted) return;
+  //
+  //   final idle = DateTime.now().millisecondsSinceEpoch - store.lastActivity;
+  //
+  //   // Automatically exit admin mode after inactivity.
+  //   if (store.adminOpen && idle > 5 * 60 * 1000) {
+  //     goHome();
+  //     return;
+  //   }
+  //
+  //   // Start screensaver when the kiosk is idle.
+  //   if (!_ss &&
+  //       !store.adminOpen &&
+  //       !store.videoPlaying &&
+  //       idle > store.idleSeconds * 1000) {
+  //     store.endSession();
+  //
+  //     goHome();
+  //
+  //     setState(() => _ss = true);
+  //   }
+  // }
 
   void startScreensaver() {
     if (!mounted) return;
