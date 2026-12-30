@@ -1,60 +1,54 @@
 name: Flutter Android CI
 
 on:
-push:
-branches:
-  - 'engineering/**'
-
-pull_request:
-branches:
-  - mainv3
+  push:
+    branches:
+      - 'engineering/**'
+  pull_request:
+    branches:
+      - mainv3
 
 permissions:
-contents: read
+  contents: read
 
 jobs:
-build-and-test:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
 
-runs-on: ubuntu-latest
-timeout-minutes: 45
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v6
 
-steps:
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
-  - name: Checkout source code
-uses: actions/checkout@v6
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'
+          channel: stable
+          cache: true
 
-  - name: Setup Java
-uses: actions/setup-java@v4
-with:
-distribution: temurin
-java-version: '17'
+      - name: Install dependencies
+        run: flutter pub get
 
-  - name: Setup Flutter
-uses: subosito/flutter-action@v2
-with:
-flutter-version: '3.50.0'
-channel: stable
-cache: true
+      - name: Static code analysis
+        run: flutter analyze --no-fatal-warnings
 
-  - name: Verify Flutter environment
-run: flutter --version
+      - name: Run automated tests
+        run: flutter test --coverage
 
-  - name: Install dependencies
-run: flutter pub get
+      - name: Build Android APK
+        run: flutter build apk --debug
 
-  - name: Static code analysis
-run: flutter analyze --no-fatal-warnings
-
-  - name: Run automated tests
-run: flutter test --coverage
-
-  - name: Build Android APK
-run: flutter build apk --debug
-
-  - name: Upload APK artifact
-uses: actions/upload-artifact@v4
-with:
-name: dachigam-debug-apk
-path: build/app/outputs/flutter-apk/app-debug.apk
-retention-days: 7
-if-no-files-found: error
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dachigam-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 7
+          if-no-files-found: error
