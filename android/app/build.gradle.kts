@@ -29,11 +29,46 @@ android {
         versionName = flutter.versionName
     }
 
+    flavorDimensions += "environment"
+
+    signingConfigs {
+        create("stagingRelease") {
+            storeFile = System.getenv("STAGING_KEYSTORE_PATH")?.let { file(it) }
+            storePassword = System.getenv("STAGING_KEYSTORE_PASSWORD")
+            keyAlias = "dachigam-staging"
+            keyPassword = System.getenv("STAGING_KEY_PASSWORD")
+        }
+    }
+
+    productFlavors {
+        create("development") {
+            dimension = "environment"
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+
+            manifestPlaceholders["appLabel"] = "Dachigam Dev"
+        }
+
+        create("staging") {
+            dimension = "environment"
+            applicationIdSuffix = ".staging"
+            versionNameSuffix = "-staging"
+
+            manifestPlaceholders["appLabel"] = "Dachigam Staging"
+
+            signingConfig = signingConfigs.getByName("stagingRelease")
+        }
+
+        create("production") {
+            dimension = "environment"
+
+            manifestPlaceholders["appLabel"] = "Dachigam Kiosk"
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = null
         }
     }
 }
