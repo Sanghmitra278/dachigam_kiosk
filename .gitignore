@@ -46,3 +46,12 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Generated Android builds
+*.apk
+*.aab
+
+# Signing credentials
+*.jks
+*.keystore
+key.properties
