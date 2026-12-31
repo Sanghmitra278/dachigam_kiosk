@@ -114,8 +114,7 @@ jobs:
 
           printf '%s\n' "$REPORT"
 
-          ACTUAL=$(printf '%s\n' "$REPORT" | awk -F ': ' '/^Signer #1 certificate SHA-256 digest:/ {print $2}')
-
+          ACTUAL=$(printf '%s\n' "$REPORT" | awk '/certificate SHA-256 digest:/ {print $NF}' | tr '[:upper:]' '[:lower:]' | tr -d ':' | sort -u)
           EXPECTED="5636b1f89e3babc8b51f8d35db082e9ddabc1e8044c6e5af235a7534c7016b45"
 
           test "$ACTUAL" = "$EXPECTED"
